@@ -1,44 +1,41 @@
 /* ============================================================================
-   Praveenkumar — Shared UI Chrome, Theme, and Rendering Helpers
-   Zero external dependencies | Accessible | GitHub Pages compatible
+   Praveenkumar Karuppan — Shared UI Chrome, M3 Theme & Material Symbols Helpers
+   Zero external JS dependencies | Accessible | GitHub Pages compatible
    ============================================================================ */
 
 (function () {
   "use strict";
 
+  const ms = (name, sizeClass) =>
+    `<span class="material-symbols-outlined${sizeClass ? " " + sizeClass : ""}" aria-hidden="true">${name}</span>`;
+
   const ICONS = {
-    arrowRight:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
-    external:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>',
-    download:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+    arrowRight: ms("arrow_forward", "ms-md"),
+    external: ms("open_in_new", "ms-sm"),
+    download: ms("download", "ms-md"),
+    mail: ms("mail"),
+    sun: `<span class="material-symbols-outlined icon-sun" aria-hidden="true">light_mode</span>`,
+    moon: `<span class="material-symbols-outlined icon-moon" aria-hidden="true">dark_mode</span>`,
+    menu: ms("menu"),
+    close: ms("close"),
+    chevronUp: ms("keyboard_arrow_up", "ms-lg"),
+    fileText: ms("description"),
+    verified: ms("verified", "ms-sm"),
+    copy: ms("content_copy", "ms-sm"),
+    check: ms("check", "ms-sm"),
+    /* Third-party brand marks retained as clean inline SVGs */
     github:
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>',
     linkedin:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>',
-    mail:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
-    sun:
-      '<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
-    moon:
-      '<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
-    menu:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>',
-    close:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
-    chevronUp:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>',
-    fileText:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>'
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>'
   };
 
   const NAV_ITEMS = [
-    { label: "Home", href: "index.html", page: "home" },
-    { label: "Projects", href: "projects.html", page: "projects" },
-    { label: "Experience", href: "experience.html", page: "experience" },
-    { label: "Education", href: "education.html", page: "education" },
-    { label: "Contact", href: "index.html#contact", page: "contact" }
+    { label: "Home", href: "index.html", page: "home", icon: "home" },
+    { label: "Projects", href: "projects.html", page: "projects", icon: "code_blocks" },
+    { label: "Experience", href: "experience.html", page: "experience", icon: "work" },
+    { label: "Education", href: "education.html", page: "education", icon: "school" },
+    { label: "Contact", href: "index.html#contact", page: "contact", icon: "mail" }
   ];
 
   function escapeHtml(str) {
@@ -60,13 +57,11 @@
   function getStoredTheme() {
     try {
       const saved = localStorage.getItem("portfolio-theme");
-      if (saved === "dark" || saved === "light") return saved;
+      if (saved === "light" || saved === "dark") return saved;
     } catch (_) {
       /* ignore storage errors */
     }
-    return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches
-      ? "light"
-      : "dark";
+    return "light";
   }
 
   function setTheme(theme) {
@@ -80,11 +75,11 @@
     if (btn) {
       btn.setAttribute(
         "aria-label",
-        theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+        theme === "light" ? "Switch to dark theme" : "Switch to light theme"
       );
       btn.setAttribute(
         "title",
-        theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+        theme === "light" ? "Switch to dark theme" : "Switch to light theme"
       );
     }
   }
@@ -95,6 +90,9 @@
     const mount = document.getElementById("site-header");
     if (!mount || !data) return;
 
+    const brandName = data.profile.shortName || data.profile.name;
+    const resumeFile = data.profile.resumeFilename || "Resume.pdf";
+
     const navLinks = NAV_ITEMS.map((item) => {
       const current = item.page === page ? ' aria-current="page"' : "";
       return `<a class="nav__link" href="${item.href}"${current}>${item.label}</a>`;
@@ -102,22 +100,22 @@
 
     const mobileLinks = NAV_ITEMS.map((item) => {
       const current = item.page === page ? ' aria-current="page"' : "";
-      return `<a class="mobile-nav__link" href="${item.href}"${current}>${item.label}</a>`;
+      return `<a class="mobile-nav__link" href="${item.href}"${current}>${ms(item.icon)}<span>${item.label}</span></a>`;
     }).join("");
 
     mount.innerHTML = `
       <a class="skip-link" href="#main-content">Skip to main content</a>
-      <header class="site-header">
+      <header class="site-header" id="top-app-bar">
         <div class="container site-header__inner">
           <a class="brand" href="index.html" aria-label="${escapeHtml(data.profile.name)} Home">
             <span class="brand__mark">${escapeHtml(data.profile.monogram)}</span>
-            <span>${escapeHtml(data.profile.name)}</span>
+            <span>${escapeHtml(brandName)}</span>
           </a>
           <nav class="nav" aria-label="Primary navigation">
             ${navLinks}
           </nav>
           <div class="header-actions">
-            <a class="btn btn--ghost btn--sm header-resume-btn" href="${data.profile.resumeUrl}" download>
+            <a class="btn btn--tonal btn--sm header-resume-btn" href="${data.profile.resumeUrl}" download="${escapeHtml(resumeFile)}">
               ${ICONS.download}
               <span>Resume</span>
             </a>
@@ -133,18 +131,25 @@
       </header>
       <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
         ${mobileLinks}
-        <a class="btn btn--primary mobile-nav__cta" href="${data.profile.resumeUrl}" download>
+        <a class="btn btn--primary mobile-nav__cta" href="${data.profile.resumeUrl}" download="${escapeHtml(resumeFile)}">
           ${ICONS.download}
           <span>Download Resume</span>
         </a>
       </nav>
     `;
 
+    const appBar = document.getElementById("top-app-bar");
+    if (appBar) {
+      const onScroll = () => appBar.classList.toggle("is-scrolled", window.scrollY > 8);
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+    }
+
     const themeBtn = document.getElementById("theme-toggle");
     if (themeBtn) {
       themeBtn.addEventListener("click", () => {
-        const current = document.documentElement.getAttribute("data-theme") || "dark";
-        setTheme(current === "dark" ? "light" : "dark");
+        const current = document.documentElement.getAttribute("data-theme") || "light";
+        setTheme(current === "light" ? "dark" : "light");
       });
     }
     setTheme(document.documentElement.getAttribute("data-theme") || getStoredTheme());
@@ -191,12 +196,13 @@
     if (!mount || !data) return;
 
     const year = new Date().getFullYear();
+    const resumeFile = data.profile.resumeFilename || "Resume.pdf";
     mount.innerHTML = `
       <footer class="site-footer">
         <div class="container">
           <div class="site-footer__inner">
             <div>
-              <strong style="color: var(--text); font-weight: 600;">${escapeHtml(data.profile.name)}</strong>
+              <strong style="color: var(--md-sys-color-on-surface); font-family: var(--font-display); font-weight: 700;">${escapeHtml(data.profile.name)}</strong>
               <span style="margin: 0 8px; opacity: 0.45;">·</span>
               <span>${escapeHtml(data.profile.role)}</span>
             </div>
@@ -204,11 +210,11 @@
               <a href="${data.profile.github}" target="_blank" rel="noopener noreferrer">GitHub</a>
               <a href="${data.profile.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
               <a href="mailto:${escapeHtml(data.profile.email)}">${escapeHtml(data.profile.email)}</a>
-              <a href="${data.profile.resumeUrl}" download>Resume</a>
+              <a href="${data.profile.resumeUrl}" download="${escapeHtml(resumeFile)}">Resume</a>
             </div>
           </div>
           <div class="site-footer__secondary">
-            <span>&copy; ${year} ${escapeHtml(data.profile.name)}. Built with semantic HTML, modern CSS, and vanilla JavaScript.</span>
+            <span>&copy; ${year} ${escapeHtml(data.profile.name)}. Built with semantic HTML, Material Design 3 principles, and vanilla JavaScript.</span>
             <div class="site-footer__sublinks">
               <a href="research.html">Notes</a>
               <a href="design.html">Gallery</a>
@@ -263,8 +269,10 @@
     elements.forEach((el) => observer.observe(el));
   }
 
-  function initCopyButtons() {
-    document.querySelectorAll("[data-copy]").forEach((btn) => {
+  function bindCopyButtons(scope) {
+    (scope || document).querySelectorAll("[data-copy]").forEach((btn) => {
+      if (btn.dataset.copyBound) return;
+      btn.dataset.copyBound = "1";
       btn.addEventListener("click", async () => {
         const value = btn.getAttribute("data-copy");
         if (!value) return;
@@ -278,25 +286,24 @@
           document.execCommand("copy");
           document.body.removeChild(input);
         }
-        const orig = btn.textContent;
-        btn.textContent = "Copied";
+        const origHtml = btn.innerHTML;
+        btn.innerHTML = `${ICONS.check}<span>Copied</span>`;
         btn.classList.add("is-copied");
         setTimeout(() => {
-          btn.textContent = orig;
+          btn.innerHTML = origHtml;
           btn.classList.remove("is-copied");
         }, 1800);
       });
     });
   }
 
-  /* Reusable component renderers */
   function renderProjectCard(project, options) {
     const compact = options && options.compact;
     const archFlow = project.architecture
       .map((node, i) => {
         const arrow =
           i < project.architecture.length - 1
-            ? '<span class="arch-flow__arrow" aria-hidden="true">→</span>'
+            ? `<span class="arch-flow__arrow" aria-hidden="true">${ms("arrow_forward", "ms-sm")}</span>`
             : "";
         return `<span class="arch-flow__node">${escapeHtml(node)}</span>${arrow}`;
       })
@@ -311,7 +318,7 @@
            ${ICONS.github}
            <span>Source Code</span>
          </a>`
-      : `<span class="btn btn--ghost btn--sm" style="cursor: default;">Private / NDA Work</span>`;
+      : `<span class="btn btn--ghost btn--sm" style="cursor: default;">${ms("lock", "ms-sm")}<span>NDA-Safe Summary</span></span>`;
 
     const detailsHtml = compact
       ? `
@@ -345,7 +352,7 @@
             <p class="case-block__text">${escapeHtml(project.problem)}</p>
           </div>
           <div>
-            <p class="case-block__label">02 · Role & Ownership</p>
+            <p class="case-block__label">02 · Role &amp; Ownership</p>
             <p class="case-block__text">${escapeHtml(project.role)}</p>
           </div>
           <div>
@@ -420,24 +427,27 @@
       ? `<p class="timeline-item__summary">${escapeHtml(item.summary)}</p>`
       : "";
 
-    const groupsContainer = item.groups && item.groups.length
-      ? `<div class="timeline-groups">${groupsHtml}</div>`
-      : "";
+    const groupsContainer =
+      item.groups && item.groups.length
+        ? `<div class="timeline-groups">${groupsHtml}</div>`
+        : "";
 
-    const stackContainer = item.stack && item.stack.length
-      ? `<div class="case-study__stack"><span class="stack-label">Technologies</span>${stackHtml}</div>`
-      : "";
+    const stackContainer =
+      item.stack && item.stack.length
+        ? `<div class="case-study__stack"><span class="stack-label">Technologies</span>${stackHtml}</div>`
+        : "";
 
-    const subrolesHtml = item.subroles && item.subroles.length
-      ? `<div class="subroles-row" aria-label="Role progression">
-           ${item.subroles
-             .map(
-               (sr) =>
-                 `<span class="subrole-pill"><strong>${escapeHtml(sr.title)}</strong> <span class="mono">${escapeHtml(sr.period)}</span></span>`
-             )
-             .join("")}
-         </div>`
-      : "";
+    const subrolesHtml =
+      item.subroles && item.subroles.length
+        ? `<div class="subroles-row" aria-label="Role progression">
+             ${item.subroles
+               .map(
+                 (sr) =>
+                   `<span class="subrole-pill"><strong>${escapeHtml(sr.title)}</strong> <span class="mono">${escapeHtml(sr.period)}</span></span>`
+               )
+               .join("")}
+           </div>`
+        : "";
 
     return `
       <article class="timeline-item reveal">
@@ -474,7 +484,7 @@
            <span>Verify credential</span>
            ${ICONS.external}
          </a>`
-      : `<span class="cert-card__meta">Listed on resume / LinkedIn</span>`;
+      : `<span class="cert-card__meta">${ICONS.verified}<span>Listed on resume / LinkedIn</span></span>`;
 
     return `
       <article class="cert-card reveal" data-category="${escapeHtml(cert.category)}">
@@ -495,8 +505,10 @@
 
   window.PORTFOLIO_UI = {
     ICONS,
+    ms,
     escapeHtml,
     initReveal,
+    bindCopyButtons,
     renderProjectCard,
     renderTimelineItem,
     renderCertCard
@@ -505,7 +517,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     injectHeader();
     injectFooter();
-    initCopyButtons();
+    bindCopyButtons();
     initReveal();
   });
 })();

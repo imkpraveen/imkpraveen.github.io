@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Events &amp; Community — Praveenkumar</title>
-  <meta name="description" content="Speaking engagements, workshops, and community participation updates for Praveenkumar." />
+  <title>Events &amp; Community — Praveenkumar Karuppan</title>
+  <meta name="description" content="Speaking engagements, workshops, and community participation updates for Praveenkumar Karuppan." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://imkpraveen.github.io/event.html" />
 
@@ -12,16 +12,14 @@
   <link rel="alternate icon" href="assets/images/favicon.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;650;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0,0&display=swap" rel="stylesheet" />
 
   <script>
     (function () {
       try {
         var t = localStorage.getItem("portfolio-theme");
-        if (t !== "dark" && t !== "light") {
-          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-        }
-        document.documentElement.setAttribute("data-theme", t);
+        document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
       } catch (e) {}
     })();
   </script>
@@ -41,14 +39,17 @@
       </div>
     </section>
 
-    <section class="section" style="padding-top: 40px;">
+    <section class="section section--alt" style="padding-top: 44px;">
       <div class="container">
         <div class="empty-state reveal" style="padding: 56px 28px;">
-          <h2 style="font-size: 1.25rem; color: var(--text); margin-bottom: 10px;">No public events listed yet</h2>
+          <h2 style="font-family: var(--font-display); font-size: 1.3rem; color: var(--md-sys-color-on-surface); margin-bottom: 10px;">No public events listed yet</h2>
           <p style="max-width: 56ch; margin: 0 auto 24px;">
             Placeholder slides with missing images from the original template have been cleared. Verified talks and community contributions will be published here as they are added.
           </p>
-          <a class="btn btn--secondary" href="index.html">Back to Home</a>
+          <a class="btn btn--tonal" href="index.html">
+            <span class="material-symbols-outlined ms-md" aria-hidden="true">arrow_back</span>
+            <span>Back to Home</span>
+          </a>
         </div>
       </div>
     </section>

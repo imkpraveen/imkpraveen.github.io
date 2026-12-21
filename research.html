@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Engineering Notes — Praveenkumar</title>
-  <meta name="description" content="Technical focus areas and architecture notes covering distributed systems, system design, cloud-native engineering, backend performance, and API security." />
+  <title>Engineering Notes — Praveenkumar Karuppan</title>
+  <meta name="description" content="Technical focus areas and architecture notes covering payment systems, distributed systems, cloud-native engineering, observability, and API security." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://imkpraveen.github.io/research.html" />
 
@@ -12,16 +12,14 @@
   <link rel="alternate icon" href="assets/images/favicon.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;650;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0,0&display=swap" rel="stylesheet" />
 
   <script>
     (function () {
       try {
         var t = localStorage.getItem("portfolio-theme");
-        if (t !== "dark" && t !== "light") {
-          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-        }
-        document.documentElement.setAttribute("data-theme", t);
+        document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
       } catch (e) {}
     })();
   </script>
@@ -36,16 +34,19 @@
         <span class="eyebrow">Notes &amp; Focus Areas</span>
         <h1 class="page-hero__title">Engineering Notes &amp; Exploration</h1>
         <p class="page-hero__desc">
-          Topics I actively study and evaluate across backend architecture, distributed systems, and cloud-native engineering. Previous template placeholder papers have been removed to keep this portfolio strictly authentic.
+          Topics I actively study and work on across payment orchestration, distributed systems, cloud-native architecture, observability, and AI-assisted engineering.
         </p>
       </div>
     </section>
 
-    <section class="section" style="padding-top: 40px;">
+    <section class="section section--alt" style="padding-top: 44px;">
       <div class="container">
         <div class="interests-grid" id="notes-grid"></div>
         <div class="notice-box reveal">
-          <strong>Status:</strong> Published technical write-ups and architecture decision records (ADRs) will appear here as they are written. In the meantime, explore my verified repositories on <a href="projects.html" style="color: var(--accent); text-decoration: underline;">Projects</a> or <a href="https://github.com/imkpraveen" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline;">GitHub</a>.
+          <span class="material-symbols-outlined" style="color: var(--md-sys-color-primary); margin-top: 2px;" aria-hidden="true">menu_book</span>
+          <div>
+            <strong>Status:</strong> Published technical write-ups and architecture decision records (ADRs) will appear here as they are written. In the meantime, explore my case studies on <a href="projects.html">Projects</a> or <a href="https://github.com/imkpraveen" target="_blank" rel="noopener noreferrer">GitHub</a>.
+          </div>
         </div>
       </div>
     </section>
@@ -61,11 +62,12 @@
       const ui = window.PORTFOLIO_UI;
       const mount = document.getElementById("notes-grid");
       if (!data || !ui || !mount) return;
+      const icons = ["payments", "hub", "cloud_queue", "speed", "shield_lock", "auto_awesome"];
       mount.innerHTML = data.interests
         .map(
-          (item) => `
+          (item, i) => `
           <article class="interest-card reveal">
-            <p class="interest-card__idx">${ui.escapeHtml(item.idx)}</p>
+            <div class="interest-card__icon" aria-hidden="true">${ui.ms(icons[i % icons.length])}</div>
             <h2 class="interest-card__title">${ui.escapeHtml(item.title)}</h2>
             <p class="interest-card__text">${ui.escapeHtml(item.text)}</p>
           </article>

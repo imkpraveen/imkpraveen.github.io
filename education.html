@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Education &amp; Certifications — Praveenkumar</title>
+  <title>Education &amp; Certifications — Praveenkumar Karuppan</title>
   <meta name="description" content="Academic background from University of Mumbai (9.53/10 CGPI), honors, and 38 cloud, AI, DevOps, security, and software engineering certifications." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://imkpraveen.github.io/education.html" />
@@ -18,16 +18,14 @@
   <link rel="alternate icon" href="assets/images/favicon.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;650;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0,0&display=swap" rel="stylesheet" />
 
   <script>
     (function () {
       try {
         var t = localStorage.getItem("portfolio-theme");
-        if (t !== "dark" && t !== "light") {
-          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-        }
-        document.documentElement.setAttribute("data-theme", t);
+        document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
       } catch (e) {}
     })();
   </script>
@@ -47,7 +45,7 @@
       </div>
     </section>
 
-    <section class="section" style="padding-top: 40px;">
+    <section class="section section--alt" style="padding-top: 44px;">
       <div class="container">
         <div class="section-header reveal" style="margin-bottom: 28px;">
           <span class="eyebrow">Academics &amp; Honors</span>
@@ -117,8 +115,13 @@
           .map(
             (a) => `
             <article class="achievement-card reveal">
-              <h3 class="achievement-card__title">${ui.escapeHtml(a.title)}</h3>
-              <p class="achievement-card__text">${ui.escapeHtml(a.detail)}</p>
+              <div class="achievement-card__icon" aria-hidden="true">
+                ${ui.ms("workspace_premium")}
+              </div>
+              <div>
+                <h3 class="achievement-card__title">${ui.escapeHtml(a.title)}</h3>
+                <p class="achievement-card__text">${ui.escapeHtml(a.detail)}</p>
+              </div>
             </article>
           `
           )
