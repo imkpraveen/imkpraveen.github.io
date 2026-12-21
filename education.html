@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Education &amp; Certifications — Praveenkumar</title>
-  <meta name="description" content="Academic background from University of Mumbai (9.53 CGPI) and 34 verified cloud, DevOps, security, and software engineering certifications." />
+  <meta name="description" content="Academic background from University of Mumbai (9.53/10 CGPI), honors, and 38 cloud, AI, DevOps, security, and software engineering certifications." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://imkpraveen.github.io/education.html" />
 
-  <meta property="og:site_name" content="Praveenkumar" />
-  <meta property="og:title" content="Education &amp; Certifications — Praveenkumar" />
-  <meta property="og:description" content="B.Sc. IT (9.53/10 CGPI, University of Mumbai) and 34 verified online accreditations across cloud, DevOps, security, and engineering." />
+  <meta property="og:site_name" content="Praveenkumar Karuppan" />
+  <meta property="og:title" content="Education &amp; Certifications — Praveenkumar Karuppan" />
+  <meta property="og:description" content="B.Sc. IT (9.53/10 CGPI, First Rank, University of Mumbai) and 38 certifications across cloud, AI &amp; agents, DevOps, security, and engineering." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://imkpraveen.github.io/education.html" />
 
@@ -40,9 +40,9 @@
     <section class="page-hero">
       <div class="container">
         <span class="eyebrow">Education &amp; Accreditations</span>
-        <h1 class="page-hero__title">Formal Education &amp; Continuous Learning</h1>
+        <h1 class="page-hero__title">Formal Education, Honors &amp; Certifications</h1>
         <p class="page-hero__desc">
-          Bachelor of Science in Information Technology (University of Mumbai, 9.53/10 CGPI) complemented by 34 deduplicated certifications spanning cloud, DevOps, security, and software engineering.
+          Bachelor of Science in Information Technology (University of Mumbai, 9.53/10.00 CGPI, First Rank) complemented by 38 certifications spanning cloud, AI &amp; agents, DevOps, security, and software engineering.
         </p>
       </div>
     </section>
@@ -50,24 +50,26 @@
     <section class="section" style="padding-top: 40px;">
       <div class="container">
         <div class="section-header reveal" style="margin-bottom: 28px;">
-          <span class="eyebrow">Academics</span>
+          <span class="eyebrow">Academics &amp; Honors</span>
           <h2 class="section-title">Formal Education</h2>
         </div>
         <div class="edu-grid" id="education-list"></div>
+        <div class="achievements-grid" id="achievements-list"></div>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
         <div class="section-header reveal" style="margin-bottom: 28px;">
-          <span class="eyebrow">Verified Credentials</span>
-          <h2 class="section-title">Certifications &amp; Accreditations (<span id="cert-count">34</span>)</h2>
+          <span class="eyebrow">Credentials</span>
+          <h2 class="section-title">Certifications &amp; Accreditations (<span id="cert-count">38</span>)</h2>
         </div>
 
         <div class="filter-bar">
           <div class="filter-tabs" role="tablist" aria-label="Filter certifications by category" id="cert-filters">
             <button type="button" class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true">All</button>
             <button type="button" class="filter-tab" data-filter="Cloud" role="tab" aria-selected="false">Cloud</button>
+            <button type="button" class="filter-tab" data-filter="AI &amp; Agents" role="tab" aria-selected="false">AI &amp; Agents</button>
             <button type="button" class="filter-tab" data-filter="DevOps" role="tab" aria-selected="false">DevOps</button>
             <button type="button" class="filter-tab" data-filter="Security" role="tab" aria-selected="false">Security</button>
             <button type="button" class="filter-tab" data-filter="Development &amp; Data" role="tab" aria-selected="false">Development &amp; Data</button>
@@ -103,6 +105,20 @@
               <ul class="bullet-list" style="margin-top: 6px;">
                 ${edu.notes.map((n) => `<li>${ui.escapeHtml(n)}</li>`).join("")}
               </ul>
+            </article>
+          `
+          )
+          .join("");
+      }
+
+      const achList = document.getElementById("achievements-list");
+      if (achList && data.achievements) {
+        achList.innerHTML = data.achievements
+          .map(
+            (a) => `
+            <article class="achievement-card reveal">
+              <h3 class="achievement-card__title">${ui.escapeHtml(a.title)}</h3>
+              <p class="achievement-card__text">${ui.escapeHtml(a.detail)}</p>
             </article>
           `
           )

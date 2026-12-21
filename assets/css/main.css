@@ -729,19 +729,14 @@ ol {
 }
 
 .profile-card__avatar {
-  width: 68px;
-  height: 68px;
+  width: 76px;
+  height: 92px;
   border-radius: var(--radius-md);
   object-fit: cover;
   object-position: 50% 18%;
+  background: #ffffff;
   border: 1px solid var(--border-strong);
   flex-shrink: 0;
-  filter: saturate(0.85);
-  transition: filter 0.25s var(--ease);
-}
-
-.profile-card:hover .profile-card__avatar {
-  filter: saturate(1);
 }
 
 .profile-card__name {
@@ -1244,6 +1239,90 @@ ol {
   max-height: 26px;
   width: auto;
   object-fit: contain;
+}
+
+.company-logo--text {
+  background: var(--accent-soft);
+  border-color: var(--border-accent);
+}
+
+.company-logo__text {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+}
+
+.subroles-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.subrole-pill {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--text);
+}
+
+.subrole-pill .mono {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.cert-logo--text {
+  background: var(--accent-soft);
+  border-color: var(--border-accent);
+}
+
+.cert-logo__text {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.cert-card__meta {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.achievement-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+}
+
+.achievement-card__title {
+  font-size: 0.96rem;
+  font-weight: 620;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.achievement-card__text {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
 }
 
 .timeline-item__role {
@@ -1861,7 +1940,8 @@ ol {
   .case-study__grid,
   .timeline-groups,
   .interests-grid,
-  .cert-grid {
+  .cert-grid,
+  .achievements-grid {
     grid-template-columns: 1fr;
   }
   .gallery-grid {

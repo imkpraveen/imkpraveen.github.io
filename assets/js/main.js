@@ -412,12 +412,39 @@
       .map((s) => `<span class="stack-item">${escapeHtml(s)}</span>`)
       .join("");
 
+    const logoHtml = item.logo
+      ? `<img src="${escapeHtml(item.logo)}" alt="${escapeHtml(item.company)} logo" loading="lazy" />`
+      : `<span class="company-logo__text">${escapeHtml(item.logoText || item.company)}</span>`;
+
+    const summaryHtml = item.summary
+      ? `<p class="timeline-item__summary">${escapeHtml(item.summary)}</p>`
+      : "";
+
+    const groupsContainer = item.groups && item.groups.length
+      ? `<div class="timeline-groups">${groupsHtml}</div>`
+      : "";
+
+    const stackContainer = item.stack && item.stack.length
+      ? `<div class="case-study__stack"><span class="stack-label">Technologies</span>${stackHtml}</div>`
+      : "";
+
+    const subrolesHtml = item.subroles && item.subroles.length
+      ? `<div class="subroles-row" aria-label="Role progression">
+           ${item.subroles
+             .map(
+               (sr) =>
+                 `<span class="subrole-pill"><strong>${escapeHtml(sr.title)}</strong> <span class="mono">${escapeHtml(sr.period)}</span></span>`
+             )
+             .join("")}
+         </div>`
+      : "";
+
     return `
       <article class="timeline-item reveal">
         <div class="timeline-item__head">
           <div class="timeline-item__identity">
-            <div class="company-logo">
-              <img src="${escapeHtml(item.logo)}" alt="${escapeHtml(item.company)} logo" loading="lazy" />
+            <div class="company-logo${item.logo ? "" : " company-logo--text"}">
+              ${logoHtml}
             </div>
             <div>
               <h3 class="timeline-item__role">${escapeHtml(item.role)}</h3>
@@ -429,35 +456,39 @@
             <span>${escapeHtml(item.location)}</span>
           </div>
         </div>
-        <p class="timeline-item__summary">${escapeHtml(item.summary)}</p>
-        <div class="timeline-groups">
-          ${groupsHtml}
-        </div>
-        <div class="case-study__stack">
-          <span class="stack-label">Technologies</span>
-          ${stackHtml}
-        </div>
+        ${subrolesHtml}
+        ${summaryHtml}
+        ${groupsContainer}
+        ${stackContainer}
       </article>
     `;
   }
 
   function renderCertCard(cert) {
+    const logoInner = cert.logo
+      ? `<img src="${escapeHtml(cert.logo)}" alt="${escapeHtml(cert.issuer)} logo" loading="lazy" />`
+      : `<span class="cert-logo__text">${escapeHtml(cert.logoText || cert.issuer.slice(0, 2))}</span>`;
+
+    const actionHtml = cert.url
+      ? `<a class="cert-card__link" href="${escapeHtml(cert.url)}" target="_blank" rel="noopener noreferrer">
+           <span>Verify credential</span>
+           ${ICONS.external}
+         </a>`
+      : `<span class="cert-card__meta">Listed on resume / LinkedIn</span>`;
+
     return `
       <article class="cert-card reveal" data-category="${escapeHtml(cert.category)}">
         <div>
           <div class="cert-card__top">
-            <div class="cert-logo">
-              <img src="${escapeHtml(cert.logo)}" alt="${escapeHtml(cert.issuer)} logo" loading="lazy" />
+            <div class="cert-logo${cert.logo ? "" : " cert-logo--text"}">
+              ${logoInner}
             </div>
             <span class="cert-category">${escapeHtml(cert.category)}</span>
           </div>
           <h3 class="cert-card__title" style="margin-top: 12px;">${escapeHtml(cert.title)}</h3>
           <p class="cert-card__issuer">${escapeHtml(cert.issuer)}</p>
         </div>
-        <a class="cert-card__link" href="${escapeHtml(cert.url)}" target="_blank" rel="noopener noreferrer">
-          <span>Verify credential</span>
-          ${ICONS.external}
-        </a>
+        ${actionHtml}
       </article>
     `;
   }
