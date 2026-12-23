@@ -107,8 +107,8 @@
       <a class="skip-link" href="#main-content">Skip to main content</a>
       <header class="site-header" id="top-app-bar">
         <div class="container site-header__inner">
-          <a class="brand" href="index.html" aria-label="${escapeHtml(data.profile.name)} Home">
-            <span class="brand__mark">${escapeHtml(data.profile.monogram)}</span>
+          <a class="brand" href="index.html" aria-label="${escapeHtml(brandName)} — Home">
+            <span class="brand__mark" aria-hidden="true">${escapeHtml(data.profile.monogram)}</span>
             <span>${escapeHtml(brandName)}</span>
           </a>
           <nav class="nav" aria-label="Primary navigation">
@@ -320,6 +320,21 @@
          </a>`
       : `<span class="btn btn--ghost btn--sm" style="cursor: default;">${ms("lock", "ms-sm")}<span>NDA-Safe Summary</span></span>`;
 
+    const overviewHtml = !compact && project.overview
+      ? `<p class="case-block__overview">${escapeHtml(project.overview)}</p>`
+      : "";
+
+    const outcomesHtml = project.outcomes && project.outcomes.length
+      ? `
+        <div>
+          <p class="case-block__label">${compact ? "Technical Outcomes" : "06 · Technical Outcomes"}</p>
+          <ul class="case-block__list">
+            ${project.outcomes.map((o) => `<li>${escapeHtml(o)}</li>`).join("")}
+          </ul>
+        </div>
+      `
+      : "";
+
     const detailsHtml = compact
       ? `
         <div class="case-study__grid">
@@ -346,13 +361,14 @@
         </div>
       `
       : `
+        ${overviewHtml}
         <div class="case-study__grid">
           <div>
-            <p class="case-block__label">01 · Problem Statement</p>
+            <p class="case-block__label">01 · Business Problem</p>
             <p class="case-block__text">${escapeHtml(project.problem)}</p>
           </div>
           <div>
-            <p class="case-block__label">02 · Role &amp; Ownership</p>
+            <p class="case-block__label">02 · My Contributions</p>
             <p class="case-block__text">${escapeHtml(project.role)}</p>
           </div>
           <div>
@@ -365,12 +381,13 @@
               ${project.decisions.map((d) => `<li>${escapeHtml(d)}</li>`).join("")}
             </ul>
           </div>
-          <div style="grid-column: 1 / -1;">
-            <p class="case-block__label">05 · Engineering Challenges Addressed</p>
+          <div>
+            <p class="case-block__label">05 · Engineering Challenges</p>
             <ul class="case-block__list">
               ${project.challenges.map((c) => `<li>${escapeHtml(c)}</li>`).join("")}
             </ul>
           </div>
+          ${outcomesHtml}
         </div>
       `;
 
@@ -399,6 +416,89 @@
         </div>
       </article>
     `;
+  }
+
+  function renderArchitectureShowcase(mount, showcaseData) {
+    if (!mount || !showcaseData) return;
+    const allItems = [...showcaseData.pipeline, ...showcaseData.supporting];
+
+    const pipelineHtml = showcaseData.pipeline
+      .map(
+        (node, idx) => `
+        <button type="button" class="arch-node" data-arch-id="${escapeHtml(node.id)}" aria-pressed="${idx === 2 ? "true" : "false"}">
+          <div class="arch-node__top">
+            <span class="arch-node__icon" aria-hidden="true">${ms(node.icon, "ms-md")}</span>
+            <span class="arch-node__step">${escapeHtml(node.step)}</span>
+          </div>
+          <span class="arch-node__title">${escapeHtml(node.title)}</span>
+          <span class="arch-node__sub">${escapeHtml(node.sub)}</span>
+        </button>
+      `
+      )
+      .join("");
+
+    const supportHtml = showcaseData.supporting
+      .map(
+        (item) => `
+        <button type="button" class="arch-support-btn" data-arch-id="${escapeHtml(item.id)}" aria-pressed="false">
+          ${ms(item.icon, "ms-sm")}
+          <span>${escapeHtml(item.title)}</span>
+        </button>
+      `
+      )
+      .join("");
+
+    mount.innerHTML = `
+      <div class="arch-showcase__bar">
+        <span class="arch-showcase__hint">
+          ${ms("touch_app", "ms-md")}
+          <span>Select any stage or supporting component to inspect how a payment request flows through the system.</span>
+        </span>
+        <span class="arch-showcase__badge">.NET 8 · Clean Architecture</span>
+      </div>
+      <div class="arch-pipeline" role="group" aria-label="Payment request pipeline stages">
+        ${pipelineHtml}
+      </div>
+      <div class="arch-flow-bar" aria-hidden="true">
+        <div class="arch-flow-bar__pulse"></div>
+      </div>
+      <div class="arch-support" role="group" aria-label="Supporting infrastructure and observability components">
+        <span class="arch-support__label">Supporting Components</span>
+        ${supportHtml}
+      </div>
+      <div class="arch-detail" id="arch-detail-panel" aria-live="polite"></div>
+    `;
+
+    const detailPanel = mount.querySelector("#arch-detail-panel");
+    const buttons = mount.querySelectorAll("[data-arch-id]");
+
+    function selectNode(id) {
+      const item = allItems.find((x) => x.id === id) || allItems[0];
+      buttons.forEach((btn) => {
+        btn.setAttribute("aria-pressed", btn.getAttribute("data-arch-id") === item.id ? "true" : "false");
+      });
+      if (detailPanel) {
+        detailPanel.innerHTML = `
+          <div>
+            <p class="arch-detail__eyebrow">${escapeHtml(item.eyebrow)}</p>
+            <h3 class="arch-detail__title">${escapeHtml(item.title)}</h3>
+            <p class="arch-detail__desc">${escapeHtml(item.description)}</p>
+          </div>
+          <div class="arch-detail__meta">
+            <p class="case-block__label" style="margin-bottom: 2px;">Key Responsibilities</p>
+            <ul class="arch-detail__list">
+              ${item.details.map((d) => `<li>${escapeHtml(d)}</li>`).join("")}
+            </ul>
+          </div>
+        `;
+      }
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => selectNode(btn.getAttribute("data-arch-id")));
+    });
+
+    selectNode("api");
   }
 
   function renderTimelineItem(item) {
@@ -510,6 +610,7 @@
     initReveal,
     bindCopyButtons,
     renderProjectCard,
+    renderArchitectureShowcase,
     renderTimelineItem,
     renderCertCard
   };

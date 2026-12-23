@@ -1,7 +1,6 @@
 /* ============================================================================
    Praveenkumar Karuppan — Single-Source-of-Truth Portfolio Data
-   Verified against uploaded resume (Praveenkumar_Karuppan_Resume.pdf),
-   LinkedIn PDF export (Profile.pdf), and public GitHub repositories.
+   Verified against uploaded resume, LinkedIn PDF export, and public GitHub repos.
    Confidential client/internal codenames are intentionally anonymized.
    ============================================================================ */
 
@@ -11,13 +10,14 @@ window.PORTFOLIO_DATA = {
     shortName: "Praveenkumar",
     monogram: "PK",
     role: "Senior .NET Full-Stack Software Engineer",
+    eyebrow: "SENIOR SOFTWARE ENGINEER · BACKEND & PAYMENT SYSTEMS",
     positioning: "Senior .NET Full-Stack Engineer · Backend · Payment Systems · Cloud & Distributed Systems",
     location: "Mumbai, Maharashtra, India",
     experienceSpan: "June 2019 — Present",
     experienceYears: "7+ Years",
-    headline: "Building Scalable Software. Engineering Reliable Systems.",
+    headline: "Building Reliable Systems. Engineering What Scales.",
     heroSummary:
-      "I'm Praveenkumar Karuppan, a Senior .NET Full-Stack Developer with 7 years of experience across the full SDLC — from solution design and API engineering to cloud deployments and production support. I currently build payment execution and routing services at PwC AC using .NET 8, ASP.NET Core Minimal APIs, Clean Architecture, and PostgreSQL.",
+      "I'm Praveenkumar Karuppan, a Senior .NET Full-Stack Engineer with 7+ years of experience building enterprise applications, payment systems, backend services, and cloud-ready solutions. Currently working on payment execution and routing services using .NET 8, ASP.NET Core, Clean Architecture, and PostgreSQL.",
     email: "writetopraveenforwork@gmail.com",
     resumeUrl: "assets/docs/Praveenkumar_Karuppan_Resume.pdf",
     resumeFilename: "Praveenkumar_Karuppan_Resume.pdf",
@@ -26,6 +26,14 @@ window.PORTFOLIO_DATA = {
     linkedin: "https://www.linkedin.com/in/thepraveenk",
     topmate: "https://topmate.io/praveenkumark",
     languages: "English · Hindi · Tamil",
+    heroHighlights: [
+      "C# & .NET 8",
+      "Minimal APIs & Clean Arch",
+      "Payment Routing",
+      "PostgreSQL & SQL Server",
+      "Azure & AWS",
+      "OpenTelemetry"
+    ],
     codingProfiles: [
       { label: "Topmate", url: "https://topmate.io/praveenkumark", handle: "@praveenkumark" },
       { label: "LeetCode", url: "https://www.leetcode.com/praveenofficial", handle: "@praveenofficial" },
@@ -34,65 +42,58 @@ window.PORTFOLIO_DATA = {
     ]
   },
 
-  /* Verified production / project / certification skills separated cleanly
-     from technologies currently being deepened or explored. */
+  /* Engineering capabilities organized into core domains, distinguishing
+     verified production/project experience from technologies being explored. */
   skillCategories: [
     {
       title: "Backend Engineering",
+      icon: "terminal",
       verified: [
         "C#",
         ".NET 8",
-        ".NET Core / .NET Framework",
-        "ASP.NET Core",
-        "Minimal APIs",
+        "ASP.NET Core Minimal APIs",
+        "Clean Architecture",
+        "Entity Framework Core 8",
         "ASP.NET Web API",
         "ASP.NET MVC",
-        "Entity Framework Core 8",
         "Dapper",
         "LINQ & ADO.NET",
-        "RESTful APIs",
+        "REST API Design",
         "Microservices",
-        "Clean Architecture",
         "SOLID & Design Patterns",
         "WCF / WPF (MVVM)",
-        "Swagger / OpenAPI",
-        "Python"
+        "Swagger / OpenAPI"
       ],
       exploring: []
     },
     {
-      title: "Frontend Engineering",
+      title: "Payment Engineering",
+      icon: "payments",
       verified: [
-        "Angular (2+ / 8+)",
-        "React",
-        "TypeScript",
-        "JavaScript",
-        "HTML5",
-        "CSS3 / SCSS",
-        "Responsive Web Design",
-        "Bootstrap"
+        "Payment Lifecycle (Intent → Refund)",
+        "Authorization & Capture",
+        "Void & Refund Flows",
+        "Request Idempotency",
+        "Provider Routing",
+        "3DS & Timeout Handling",
+        "Circuit Breaker Resilience",
+        "Provider Abstractions"
       ],
       exploring: []
     },
     {
-      title: "Cloud & DevOps",
+      title: "Cloud & Infrastructure",
+      icon: "cloud_done",
       verified: [
-        "Azure App Services",
-        "Azure Functions",
-        "Azure Service Bus",
-        "Azure Key Vault",
-        "Azure Storage Accounts",
-        "Azure Monitor & App Insights",
-        "Azure Logic Apps",
-        "Azure DevOps (CI/CD, Repos, Boards)",
+        "Microsoft Azure (App Services, Functions, Key Vault, Service Bus, Storage)",
+        "AWS (ECS, Fargate, DynamoDB, S3, IAM)",
         "Docker",
         "Kubernetes",
-        "Terraform",
         "GitHub Actions",
+        "Azure DevOps CI/CD",
         "Jenkins",
-        "Git / TFS",
-        "SonarQube",
-        "AWS (ECS, Fargate, DynamoDB, S3, CloudWatch, X-Ray, IAM)"
+        "Terraform",
+        "SonarQube"
       ],
       exploring: [
         "Amazon EKS",
@@ -102,7 +103,8 @@ window.PORTFOLIO_DATA = {
       ]
     },
     {
-      title: "Databases & Messaging",
+      title: "Data & Messaging",
+      icon: "database",
       verified: [
         "PostgreSQL",
         "SQL Server (T-SQL)",
@@ -120,34 +122,33 @@ window.PORTFOLIO_DATA = {
       ]
     },
     {
-      title: "Security, Observability & Testing",
+      title: "Observability & Security",
+      icon: "shield_lock",
       verified: [
+        "OpenTelemetry",
+        "AWS CloudWatch",
+        "AWS X-Ray",
         "OAuth 2.0",
         "OpenID Connect (OIDC)",
         "JWT Authentication",
         "ASP.NET Identity & Azure AD",
-        "CyberArk",
-        "OpenTelemetry",
-        "Distributed Tracing & Metrics",
-        "Health Checks",
-        "Circuit Breaker & Idempotency",
-        "xUnit / NUnit / MSTest",
-        "Unit & Integration Testing",
-        "Postman",
-        "New Relic"
+        "Health Checks & Metrics",
+        "Azure App Insights",
+        "New Relic & CyberArk"
       ],
       exploring: []
     },
     {
-      title: "Delivery & AI-Assisted Engineering",
-      wide: true,
+      title: "Frontend & Delivery",
+      icon: "web",
       verified: [
-        "Agile / Scrum (SFC Certified)",
-        "Kanban & ServiceNow",
-        "Root Cause Analysis (RCA)",
-        "Code Reviews & Technical Docs",
-        "AI-Assisted Development (Claude Code, GitHub Copilot, Cursor, Gemini CLI / Enterprise)",
-        "Spec-Driven Development (GitHub Spec Kit, Amazon Kiro)"
+        "Angular (2+ / 8+)",
+        "React",
+        "TypeScript & JavaScript",
+        "HTML5 / CSS3 / SCSS",
+        "xUnit / NUnit / MSTest",
+        "Agile / Scrum (SFC)",
+        "AI-Assisted Workflows (Copilot, Claude Code, Cursor, Gemini)"
       ],
       exploring: [
         "Large-Scale System Design"
@@ -155,39 +156,196 @@ window.PORTFOLIO_DATA = {
     }
   ],
 
+  /* Interactive Payment Architecture Showcase (Phase 6) */
+  architectureShowcase: {
+    pipeline: [
+      {
+        id: "client",
+        step: "01",
+        title: "Client Application",
+        sub: "Checkout & booking UI",
+        icon: "web",
+        eyebrow: "STAGE 01 · CLIENT EDGE",
+        description:
+          "Web and booking clients initiate payment intents with a deterministic idempotency key and transaction metadata, keeping sensitive provider credentials off the client.",
+        details: [
+          "Sends payment intent, currency, channel, and order context over HTTPS.",
+          "Attaches an idempotency key so network retries never create duplicate charges.",
+          "Handles 3DS challenge redirects or step-up verification when required."
+        ]
+      },
+      {
+        id: "gateway",
+        step: "02",
+        title: "API Gateway / Load Balancer",
+        sub: "TLS & traffic routing",
+        icon: "router",
+        eyebrow: "STAGE 02 · INGRESS",
+        description:
+          "Terminates TLS, distributes incoming checkout traffic across healthy API instances, and enforces edge request limits before traffic hits the application tier.",
+        details: [
+          "Routes requests across containerized .NET service instances.",
+          "Checks service health endpoints before forwarding live traffic.",
+          "Propagates correlation headers for end-to-end trace visibility."
+        ]
+      },
+      {
+        id: "api",
+        step: "03",
+        title: "ASP.NET Core Payment API",
+        sub: ".NET 8 Minimal APIs",
+        icon: "api",
+        eyebrow: "STAGE 03 · API LAYER",
+        description:
+          "Lightweight .NET 8 Minimal API endpoints validate JWT claims, enforce request contracts, and pass commands into Clean Architecture application handlers.",
+        details: [
+          "Validates JWT bearer tokens and caller permissions.",
+          "Checks the idempotency store before executing state-changing operations.",
+          "Maps domain results into consistent HTTP responses and problem details."
+        ]
+      },
+      {
+        id: "orchestration",
+        step: "04",
+        title: "Payment Orchestration",
+        sub: "Lifecycle state machine",
+        icon: "account_tree",
+        eyebrow: "STAGE 04 · DOMAIN CORE",
+        description:
+          "Coordinates the full payment lifecycle — Intent Creation, Authorization, Capture, Void, and Refund — while keeping state transitions consistent in PostgreSQL.",
+        details: [
+          "Guards valid state transitions (for example, preventing capture on voided intents).",
+          "Manages ambiguous authorization timeouts and safe retry/outcome reconciliation.",
+          "Records audit-friendly payment events via EF Core 8."
+        ]
+      },
+      {
+        id: "routing",
+        step: "05",
+        title: "Provider Routing",
+        sub: "Health & eligibility rules",
+        icon: "alt_route",
+        eyebrow: "STAGE 05 · ROUTING ENGINE",
+        description:
+          "Evaluates configurable routing rules — provider health, currency, channel, capability, and transaction eligibility — to pick the right downstream gateway.",
+        details: [
+          "Filters eligible providers without hardcoding gateway rules in controllers.",
+          "Respects circuit-breaker state when an upstream provider degrades.",
+          "Delegates execution through a unified IPaymentProvider contract."
+        ]
+      },
+      {
+        id: "provider",
+        step: "06",
+        title: "Payment Provider",
+        sub: "External gateway APIs",
+        icon: "payments",
+        eyebrow: "STAGE 06 · EXTERNAL INTEGRATION",
+        description:
+          "Typed HttpProviderBase adapters translate internal commands into each external provider's protocol, apply timeouts, and normalize responses back to the core domain.",
+        details: [
+          "Isolates provider-specific payloads, headers, and error codes.",
+          "Applies strict HTTP timeouts and resilience policies.",
+          "Returns normalized authorization, 3DS, capture, or refund outcomes."
+        ]
+      }
+    ],
+    supporting: [
+      {
+        id: "postgres",
+        title: "PostgreSQL",
+        icon: "database",
+        eyebrow: "SUPPORTING · TRANSACTIONAL STORE",
+        description:
+          "Primary relational store accessed through EF Core 8 for payment intents, lifecycle state transitions, provider configurations, and transaction history.",
+        details: [
+          "Stores normalized payment records with strict transactional integrity.",
+          "Backs routing configuration and provider eligibility lookups."
+        ]
+      },
+      {
+        id: "idempotency",
+        title: "Idempotency Store",
+        icon: "fingerprint",
+        eyebrow: "SUPPORTING · CONSISTENCY",
+        description:
+          "Prevents duplicate authorizations or captures when clients retry timed-out requests by returning the stored outcome for repeated keys.",
+        details: [
+          "Keys requests against operation type and payload fingerprint.",
+          "Protects checkout flows during transient network drops."
+        ]
+      },
+      {
+        id: "circuit-breaker",
+        title: "Circuit Breaker",
+        icon: "electric_bolt",
+        eyebrow: "SUPPORTING · RESILIENCE",
+        description:
+          "Trips temporarily when an external payment provider experiences repeated timeouts or 5xx failures, failing fast instead of exhausting thread pools.",
+        details: [
+          "Feeds real-time provider health back into the routing engine.",
+          "Allows controlled half-open probes before restoring normal traffic."
+        ]
+      },
+      {
+        id: "otel",
+        title: "OpenTelemetry",
+        icon: "timeline",
+        eyebrow: "SUPPORTING · INSTRUMENTATION",
+        description:
+          "Captures distributed traces, structured logs, and operational metrics across API endpoints, database queries, and outbound provider HTTP calls.",
+        details: [
+          "Correlates every hop from API ingress to external provider call.",
+          "Provides vendor-neutral instrumentation across .NET 8 services."
+        ]
+      },
+      {
+        id: "cloudwatch",
+        title: "CloudWatch / X-Ray",
+        icon: "monitoring",
+        eyebrow: "SUPPORTING · AWS TELEMETRY",
+        description:
+          "Receives exported logs, metrics, and trace segments so engineers can inspect latency spikes, provider errors, and health check status in production.",
+        details: [
+          "Visualizes end-to-end service maps and slow downstream calls.",
+          "Supports fast root cause analysis during incident triage."
+        ]
+      }
+    ]
+  },
+
   /* Full verified career history from uploaded Resume PDF & LinkedIn PDF. */
   experience: [
     {
       id: "pwc-ac",
-      company: "PwC AC",
+      company: "PwC Acceleration Center",
       role: "Senior Associate · Senior .NET Full Stack Developer",
       location: "Mumbai, Maharashtra, India",
       period: "April 2026 — Present",
       logo: "",
       logoText: "PwC AC",
       summary:
-        "Engineering an enterprise payment execution and routing service integrating high-volume airline booking and checkout flows with external payment providers using .NET 8, ASP.NET Core Minimal APIs, Clean Architecture, and PostgreSQL.",
+        "Working on a payment execution and routing service that connects airline booking and checkout flows to external payment providers using .NET 8, ASP.NET Core Minimal APIs, Clean Architecture, and PostgreSQL.",
       groups: [
         {
-          title: "Payment APIs & Resilience",
+          title: "Payment APIs & Routing",
           items: [
-            "Build and maintain payment APIs using C#, .NET 8, and ASP.NET Core Minimal APIs structured around Clean Architecture.",
-            "Implement end-to-end payment lifecycles — Intent Creation, Authorization, Capture, Void, and Refund — with request idempotency, 3DS handling, timeouts, and safe authorization retry/outcome management.",
-            "Develop configurable provider routing evaluated across health, currency, channel, capability, and transaction-level eligibility.",
-            "Integrate external payment providers via IPaymentProvider / HttpProviderBase abstractions with circuit-breaker resilience patterns."
+            "Build and maintain payment REST APIs in C#, .NET 8, and ASP.NET Core Minimal APIs structured around Clean Architecture.",
+            "Implement payment lifecycle flows — Intent Creation, Authorization, Capture, Void, and Refund — with request idempotency, 3DS handling, timeouts, and safe retry behavior.",
+            "Develop configurable provider routing evaluated against provider health, currency, channel, capability, and transaction eligibility.",
+            "Integrate external gateways behind IPaymentProvider and HttpProviderBase abstractions with circuit-breaker resilience."
           ]
         },
         {
-          title: "Persistence, Observability & Cloud Delivery",
+          title: "Persistence, Observability & Delivery",
           items: [
-            "Use Entity Framework Core 8 and PostgreSQL for transactional payment persistence alongside JWT authentication and dependency injection.",
-            "Implement structured logging, health checks, metrics, and distributed tracing with OpenTelemetry, monitored via AWS CloudWatch and X-Ray.",
-            "Write unit and integration tests and contribute to Docker containerization and GitHub Actions CI/CD pipelines.",
-            "Gain hands-on exposure to AWS services including ECS, Fargate, DynamoDB, and S3."
+            "Use EF Core 8 and PostgreSQL for transactional payment persistence alongside JWT authentication and dependency injection.",
+            "Set up structured logging, health checks, metrics, and distributed tracing with OpenTelemetry exported to AWS CloudWatch and X-Ray.",
+            "Write unit and integration tests, contribute to Docker and GitHub Actions CI/CD workflows, and work with AWS ECS, Fargate, DynamoDB, and S3."
           ]
         }
       ],
-      stack: ["C#", ".NET 8", "Minimal APIs", "Clean Architecture", "EF Core 8", "PostgreSQL", "JWT", "OpenTelemetry", "AWS CloudWatch & X-Ray", "Docker", "GitHub Actions", "ECS / Fargate", "DynamoDB", "S3"]
+      stack: ["C#", ".NET 8", "Minimal APIs", "Clean Architecture", "EF Core 8", "PostgreSQL", "JWT", "OpenTelemetry", "CloudWatch & X-Ray", "Docker", "GitHub Actions", "ECS / Fargate"]
     },
     {
       id: "cognizant",
@@ -197,28 +355,27 @@ window.PORTFOLIO_DATA = {
       period: "March 2022 — March 2026 · 4 yrs 1 mo",
       logo: "assets/images/experience-page/cognizant.png",
       summary:
-        "Architected, built, and supported enterprise web applications, REST APIs, and Azure cloud services across multi-environment production workloads for over 4 years.",
+        "Spent four years building, integrating, and supporting enterprise web applications, REST APIs, background jobs, and Azure cloud workloads in production.",
       groups: [
         {
-          title: "Backend, APIs & Security",
+          title: "Application & API Engineering",
           items: [
-            "Developed scalable enterprise applications using C#, .NET Core, ASP.NET MVC, and RESTful Web APIs integrating internal and external systems.",
-            "Designed and optimized SQL Server schemas, queries, and Entity Framework / LINQ data access layers for performance and consistency.",
-            "Implemented authentication and authorization using ASP.NET Identity and Azure Active Directory.",
-            "Built UI and service components using WPF, MVVM, and WCF while applying SOLID principles and established design patterns."
+            "Built and maintained enterprise web applications and RESTful APIs in C#, .NET Core, ASP.NET MVC, and Web API, documented with Swagger and tested in Postman.",
+            "Designed and tuned SQL Server schemas, stored procedures, and Entity Framework / LINQ data access layers.",
+            "Implemented application authentication and role-based access using ASP.NET Identity and Azure Active Directory.",
+            "Contributed to desktop and service components using WPF, MVVM, and WCF where legacy integrations required them."
           ]
         },
         {
-          title: "Cloud, Reliability & Engineering Quality",
+          title: "Cloud, Async Jobs & Engineering Quality",
           items: [
-            "Leveraged Azure App Services, Functions, Storage Accounts, Key Vault, and Application Insights for secure hosting and runtime monitoring.",
-            "Improved application reliability using async programming, Hangfire background jobs, and Azure WebJobs.",
-            "Streamlined CI/CD pipelines in Azure DevOps (Boards, Repos, Pipelines), enforced code quality with SonarQube, and documented/tested APIs via Swagger and Postman.",
-            "Collaborated across Agile teams on code reviews, unit testing, production debugging, refactoring, and onboarding documentation."
+            "Worked with Azure App Services, Functions, Storage Accounts, Key Vault, and Application Insights for hosting, secrets, and runtime diagnostics.",
+            "Offloaded scheduled renewals, notifications, and reporting to Hangfire background jobs and Azure WebJobs.",
+            "Maintained CI/CD pipelines in Azure DevOps, tracked code quality with SonarQube, and handled production debugging and code reviews in Agile teams."
           ]
         }
       ],
-      stack: ["C#", ".NET Core", "ASP.NET MVC", "Web API", "SQL Server", "Entity Framework", "Azure AD", "App Services", "Azure Functions", "Key Vault", "App Insights", "Hangfire", "Azure DevOps", "SonarQube", "Swagger"]
+      stack: ["C#", ".NET Core", "ASP.NET MVC", "Web API", "SQL Server", "Entity Framework", "Azure AD", "App Services", "Azure Functions", "Key Vault", "App Insights", "Hangfire", "Azure DevOps", "SonarQube"]
     },
     {
       id: "capgemini",
@@ -228,7 +385,7 @@ window.PORTFOLIO_DATA = {
       period: "June 2019 — February 2022 · 2 yrs 9 mos",
       logo: "assets/images/experience-page/capgemini.png",
       summary:
-        "Promoted across three roles over 2.5+ years delivering full-stack .NET, Angular, and SQL Server applications, cloud migration assessments, and production support across client engagements.",
+        "Progressed through three roles over 2 years and 9 months, delivering full-stack .NET and Angular applications, legacy refactoring, cloud migration discovery, and production support.",
       subroles: [
         { title: "Senior Software Engineer", period: "Oct 2021 — Feb 2022" },
         { title: "Analyst / Software Engineer", period: "Jul 2020 — Sep 2021" },
@@ -236,19 +393,19 @@ window.PORTFOLIO_DATA = {
       ],
       groups: [
         {
-          title: "Full-Stack Delivery & Cloud Migration",
+          title: "Full-Stack Development & Modernization",
           items: [
-            "Built and shipped web applications using C#, ASP.NET MVC/Core, Web API, Entity Framework, LINQ, VB.NET, Angular 8+, and WPF in 3-tier architectures.",
-            "Worked across SQL Server 2012+ and MySQL databases for schema design, implementation, and query optimization.",
-            "Led initial enterprise cloud migration discovery and evaluation calls with application owners to assess target infrastructure and migration approaches."
+            "Built and shipped web and desktop features using C#, ASP.NET MVC/Core, Web API, Entity Framework, LINQ, VB.NET, Angular 8+, and WPF in 3-tier architectures.",
+            "Maintained SQL Server 2012+ and MySQL schemas, refactored older modules for readability, and improved slow reporting queries.",
+            "Joined early cloud migration discovery calls with application owners to assess target infrastructure and migration options."
           ]
         },
         {
           title: "Production Support & CI/CD",
           items: [
-            "Resolved defects across development, QA, and production environments with structured root cause analysis (RCA) to minimize business impact.",
-            "Supported CI/CD delivery and work tracking using Azure DevOps, GitHub, Jenkins, Azure Boards, and ServiceNow.",
-            "Awarded 3rd Rank / Certificate of Appreciation for outstanding performance in Capgemini's .NET Full Stack Training Program."
+            "Investigated defects across dev, QA, and production environments using structured root cause analysis (RCA) to keep downtime low.",
+            "Worked with Azure DevOps, GitHub, Jenkins, Azure Boards, and ServiceNow for release pipelines and incident tracking.",
+            "Received 3rd Rank / Certificate of Appreciation in Capgemini's .NET Full Stack Training Program."
           ]
         }
       ],
@@ -256,190 +413,267 @@ window.PORTFOLIO_DATA = {
     }
   ],
 
-  /* Projects: Flagship & enterprise case studies (anonymized to protect client
-     confidentiality) + verified public GitHub repositories. */
+  /* Projects: 6 core engineering domains (anonymized where enterprise NDA applies)
+     + 2 verified public GitHub repositories. */
   projects: [
     {
       id: "payment-routing-service",
       category: "backend",
       featured: true,
       index: "01",
-      title: "Enterprise Payment Execution & Routing Service",
-      subtitle: "High-reliability .NET 8 payment orchestration service for airline booking & checkout flows",
-      status: "Current Role · Anonymized Case Study",
+      title: "Payment Execution & Routing Platform",
+      subtitle: "Idempotent .NET 8 payment orchestration and multi-provider routing service",
+      status: "Current Role · Anonymized",
       githubUrl: "",
+      overview:
+        "A backend payment service handling checkout and booking transactions across multiple external payment providers. Built to keep payment states consistent even when upstream gateways time out or clients retry.",
       problem:
-        "Airline booking and checkout flows require reliable execution across multiple payment providers, currencies, channels, and regulatory paths (such as 3DS) while preventing duplicate charges during retries or upstream timeouts.",
+        "Booking and checkout flows need to work reliably across different payment providers, currencies, channels, and 3DS verification steps without risking duplicate charges when requests fail or time out.",
       role:
-        "Senior .NET Full-Stack Developer contributing to API design, lifecycle orchestration, provider abstractions, persistence, observability, testing, and CI/CD pipelines at PwC AC.",
+        "Senior .NET Full-Stack Developer working on API endpoints, lifecycle orchestration, provider abstractions, EF Core persistence, OpenTelemetry tracing, tests, and CI/CD pipelines.",
       architecture: [
-        "Booking / Checkout Clients",
-        ".NET 8 Minimal APIs (Clean Architecture)",
-        "Routing Engine + Provider Abstractions",
-        "EF Core 8 · PostgreSQL · OpenTelemetry"
+        "Checkout Clients",
+        ".NET 8 Minimal APIs",
+        "Payment Orchestration & Routing",
+        "IPaymentProvider Adapters",
+        "PostgreSQL · OpenTelemetry"
       ],
       solution:
-        "Built Clean Architecture payment APIs supporting Intent Creation, Authorization, Capture, Void, and Refund. Implemented configurable provider routing evaluated on health, currency, channel, capability, and transaction eligibility, backed by EF Core 8, PostgreSQL, JWT auth, and OpenTelemetry tracing.",
+        "Built Clean Architecture APIs covering Intent Creation, Authorization, Capture, Void, and Refund. Added configurable routing rules based on provider health, currency, channel, capability, and eligibility, backed by EF Core 8 and PostgreSQL.",
       decisions: [
-        "Standardized external payment integrations behind IPaymentProvider / HttpProviderBase abstractions so new providers can be added without modifying orchestration logic.",
-        "Implemented circuit-breaker resilience, request idempotency, timeout handling, and safe authorization retry/outcome semantics to safeguard financial consistency.",
-        "Instrumented structured logging, health checks, metrics, and distributed tracing exported to AWS CloudWatch and X-Ray for rapid production diagnostics."
+        "Wrapped external payment gateways behind IPaymentProvider and HttpProviderBase contracts so new providers can be added without changing core orchestration code.",
+        "Used request idempotency keys, explicit timeouts, and circuit-breaker policies to handle ambiguous authorization outcomes safely.",
+        "Added structured logs, health checks, metrics, and OpenTelemetry traces exported to AWS CloudWatch and X-Ray."
       ],
       challenges: [
-        "Handling ambiguous authorization outcomes safely across retries, timeouts, and 3DS verification steps without risking double-charging.",
-        "Keeping provider-specific payload differences isolated while preserving deterministic routing across health and capability rules."
+        "Keeping payment state accurate during partial failures, 3DS redirects, and network timeouts.",
+        "Isolating provider-specific request and response formats while keeping routing decisions deterministic."
+      ],
+      outcomes: [
+        "Clean separation between domain lifecycle rules and external provider integrations.",
+        "End-to-end trace visibility from API request to external gateway call for faster production debugging."
       ],
       stack: ["C#", ".NET 8", "ASP.NET Core Minimal APIs", "Clean Architecture", "EF Core 8", "PostgreSQL", "JWT", "OpenTelemetry", "CloudWatch & X-Ray", "Docker", "GitHub Actions"]
     },
     {
-      id: "commercial-insurance-platform",
+      id: "enterprise-modernization",
       category: "enterprise",
       featured: true,
       index: "02",
-      title: "Commercial Insurance Policy & Renewal Platform",
-      subtitle: "RESTful policy workflows, background scheduling, and secure IIS deployments",
+      title: "Enterprise Application Modernization",
+      subtitle: "Refactoring legacy .NET modules, APIs, and SQL layers into maintainable services",
       status: "Enterprise Work · Anonymized",
       githubUrl: "",
+      overview:
+        "Ongoing modernization work across enterprise web and desktop applications — moving tightly coupled legacy codebases toward cleaner .NET Core / Web API boundaries, modern Angular/React frontends, and automated pipelines.",
       problem:
-        "Insurance policy management requires accurate premium calculation, timely renewal reminders, scheduled reporting, and strict access controls across internal teams and production infrastructure.",
+        "Older 3-tier and monolithic applications had business logic mixed with data access and UI code, making small changes risky, slowing down releases, and complicating cloud migration planning.",
       role:
-        "Full-stack .NET engineer responsible for Web API modules, scheduled background processing, authentication, SQL performance tuning, and production diagnostics.",
+        "Full-stack .NET engineer involved in refactoring legacy C#/VB.NET modules, separating REST APIs, tuning SQL Server queries, and participating in cloud migration discovery.",
       architecture: [
-        "Angular Web UI",
-        "ASP.NET Web API + Auth",
-        "Hangfire & RabbitMQ Async Jobs",
-        "SQL Server · Azure · CyberArk"
+        "Angular / React UI",
+        "ASP.NET Core / Web API",
+        "Repository & Unit of Work",
+        "SQL Server · Azure DevOps"
       ],
       solution:
-        "Built RESTful services for policy data access, premium calculation, and workflow orchestration alongside Hangfire background jobs for renewals, reminders, and automated report/email generation. Secured deployments using CyberArk and enforced role- and token-based access.",
+        "Separated UI views from backend business rules using RESTful Web APIs, Repository and Unit of Work patterns, and Entity Framework / LINQ, while participating in application discovery calls to plan target cloud infrastructure.",
       decisions: [
-        "Offloaded renewal checks, notifications, and report generation to Hangfire background jobs and RabbitMQ messaging to keep interactive API requests responsive.",
-        "Applied structured log monitoring and targeted SQL Server stored procedure optimization to speed up reporting and defect isolation.",
-        "Enforced CyberArk-managed deployment access for production IIS environments."
+        "Introduced explicit interface boundaries and Repository abstractions incrementally instead of risky big-bang rewrites.",
+        "Used ADO.NET selectively alongside Entity Framework where complex reporting queries needed tighter SQL control.",
+        "Standardized build and release checks through Azure DevOps pipelines and SonarQube."
       ],
       challenges: [
-        "Diagnosing intermittent production defects spanning scheduled background jobs, external triggers, and complex policy stored procedures.",
-        "Balancing backward compatibility with performance improvements in live backend policy modules."
+        "Improving maintainability and SQL performance in live modules without breaking existing web, mobile, or partner consumers.",
+        "Tracing undocumented legacy behavior during defect root cause analysis."
       ],
-      stack: ["C#", "ASP.NET Web API", "Angular", "Hangfire", "RabbitMQ", "SQL Server", "Azure Services", "CyberArk"]
+      outcomes: [
+        "Cleaner separation of concerns across UI, API, and data layers.",
+        "More predictable UAT and production releases through automated CI/CD checks."
+      ],
+      stack: ["C#", ".NET Core", "ASP.NET MVC", "Web API", "VB.NET", "Angular", "Entity Framework", "SQL Server", "Azure DevOps", "SonarQube"]
     },
     {
-      id: "enterprise-bfs-platform",
-      category: "enterprise",
+      id: "auth-identity-integration",
+      category: "backend",
       featured: true,
       index: "03",
-      title: "Enterprise Banking & Financial Services Platform",
-      subtitle: "Full-stack ASP.NET MVC/Core & Angular suite supporting web, mobile, and third-party APIs",
+      title: "Authentication & Identity Integration",
+      subtitle: "Securing enterprise APIs and web portals with ASP.NET Identity, Azure AD, OAuth 2.0, and JWT",
       status: "Enterprise Work · Anonymized",
       githubUrl: "",
+      overview:
+        "Implemented authentication, authorization, and secret-management integrations across multiple enterprise portals and backend APIs so internal users and external consumers only access authorized resources.",
       problem:
-        "Financial workflows needed a unified backend capable of serving Angular web clients, mobile apps, and external partner integrations while keeping business rules and SQL logic maintainable.",
+        "Enterprise financial, insurance, and payment applications require consistent identity verification, role-based access control, and safe credential handling across local and cloud environments.",
       role:
-        "Full-stack developer building web modules, REST APIs, database stored procedures, and Azure DevOps CI/CD pipelines through UAT and production releases.",
+        "Backend and full-stack developer responsible for configuring ASP.NET Identity, Azure Active Directory integration, JWT validation middleware, and Key Vault / CyberArk secret practices.",
       architecture: [
-        "Angular & Mobile Clients",
-        "ASP.NET MVC / Core & Web API",
-        "Repository & Unit of Work Layer",
-        "SQL Server Stored Procedures"
+        "Web & Partner Clients",
+        "Azure AD / OAuth 2.0 / OIDC",
+        "ASP.NET Core JWT Middleware",
+        "Role-Based Access & Key Vault"
       ],
       solution:
-        "Implemented domain services using SOLID principles, Repository, and Unit of Work patterns, backed by optimized SQL Server stored procedures via Entity Framework and LINQ.",
+        "Integrated ASP.NET Identity and Azure AD for enterprise sign-in, enforced stateless JWT bearer validation on Web APIs and Minimal APIs, and kept runtime secrets in Azure Key Vault and CyberArk-managed environments.",
       decisions: [
-        "Used Repository and Unit of Work abstractions to keep transactional boundaries explicit and decouple business rules from EF queries.",
-        "Standardized release promotion across environments via Azure DevOps CI/CD pipelines."
+        "Enforced token and role validation centrally in API middleware rather than duplicating checks inside individual controllers.",
+        "Removed hardcoded environment credentials by pulling configuration from Azure Key Vault and secured deployment stores."
       ],
       challenges: [
-        "Optimizing complex SQL Server stored procedures under multi-client integration traffic while preserving transactional accuracy.",
-        "Supporting seamless API compatibility across web, mobile, and third-party consumers."
+        "Aligning token claims and role mappings across web portals, background services, and third-party API consumers.",
+        "Troubleshooting environment-specific auth and IIS permission issues safely in production."
       ],
-      stack: ["C#", ".NET Framework / Core", "ASP.NET MVC", "ASP.NET Web API", "Angular", "Entity Framework", "LINQ", "SQL Server", "Azure DevOps"]
+      outcomes: [
+        "Consistent role- and token-based access enforcement across enterprise APIs.",
+        "Safer credential management across QA, UAT, and production deployments."
+      ],
+      stack: ["C#", "ASP.NET Identity", "Azure AD", "OAuth 2.0", "OIDC", "JWT", "Azure Key Vault", "CyberArk", "Web API"]
     },
     {
-      id: "consumer-bfs-portal",
-      category: "fullstack",
-      featured: false,
+      id: "cloud-native-deployment",
+      category: "cloud",
+      featured: true,
       index: "04",
-      title: "Consumer Financial Services Web Portal",
-      subtitle: "Responsive React frontend paired with ASP.NET Web API and MongoDB metadata storage",
+      title: "Cloud-Native Deployment Architecture",
+      subtitle: "Containerized .NET delivery across Azure PaaS, AWS services, Docker, and CI/CD",
       status: "Enterprise Work · Anonymized",
       githubUrl: "",
+      overview:
+        "Supported and contributed to cloud-hosted .NET workloads across Microsoft Azure and AWS — combining containerized builds, automated CI/CD pipelines, managed secrets, and runtime telemetry.",
       problem:
-        "Customer-facing financial flows required accessible, responsive interfaces and flexible storage for evolving semi-structured customer metadata alongside core relational records.",
+        "Manual deployments and fragmented environment configuration slow down delivery and make production issues hard to diagnose across multi-environment enterprise teams.",
       role:
-        "Full-stack developer implementing React UI screens from Figma specs and building ASP.NET Web API endpoints backed by MongoDB and SQL.",
+        "Full-stack and backend engineer contributing to Azure App Services/Functions deployments, Docker containerization, GitHub Actions and Azure DevOps pipelines, and observability setup.",
       architecture: [
-        "React.js (Figma → Responsive UI)",
-        "ASP.NET Web API",
-        "MongoDB + SQL Persistence",
-        "Azure Services"
+        "GitHub / Azure Repos",
+        "CI/CD & SonarQube Gates",
+        "Docker · Azure App Services / AWS ECS",
+        "Key Vault · App Insights / CloudWatch"
       ],
       solution:
-        "Built pixel-accurate, accessible React.js screens integrated with ASP.NET Web API CRUD and business-logic services backed by MongoDB document schemas for semi-structured metadata.",
+        "Hosted web apps and serverless workflows on Azure App Services and Functions with Key Vault and App Insights, and contributed to Dockerized .NET 8 services with GitHub Actions pipelines and AWS telemetry.",
       decisions: [
-        "Used MongoDB document storage specifically for variable customer metadata where rigid relational columns created unnecessary schema churn.",
-        "Translated Figma specs into reusable responsive components with strong accessibility practices."
+        "Used Docker containers to keep local, CI, and cloud runtime behavior consistent.",
+        "Automated build, test, and quality checks via GitHub Actions, Azure DevOps, and SonarQube before environment promotion.",
+        "Configured health checks and centralized telemetry (Application Insights, CloudWatch, X-Ray) for faster triage."
       ],
       challenges: [
-        "Coordinating flexible document shapes in MongoDB with strongly typed .NET Web API contracts consumed by the React client."
+        "Coordinating environment-specific configuration and secrets across dev, UAT, and production safely.",
+        "Maintaining reliable deployment pipelines across mixed Azure, IIS, and container targets."
       ],
-      stack: ["C#", ".NET Framework", "ASP.NET Web API", "React", "MongoDB", "SQL", "Azure Services"]
+      outcomes: [
+        "Repeatable build and deployment workflows with automated test and quality gates.",
+        "Clearer visibility into application health and runtime errors across environments."
+      ],
+      stack: ["Microsoft Azure", "App Services", "Azure Functions", "Key Vault", "App Insights", "AWS ECS / Fargate", "Docker", "GitHub Actions", "Azure DevOps", "Terraform"]
     },
     {
-      id: "online-learning-platform",
-      category: "fullstack",
-      featured: false,
+      id: "banking-insurance-apps",
+      category: "enterprise",
+      featured: true,
       index: "05",
-      title: "Online Learning & LMS Integration Platform",
-      subtitle: "Course delivery, virtual class scheduling, and reporting APIs for educational workflows",
+      title: "Enterprise Banking & Insurance Applications",
+      subtitle: "Full-stack policy, renewal, and financial service platforms built with .NET, Angular, React, and SQL",
       status: "Enterprise Work · Anonymized",
       githubUrl: "",
+      overview:
+        "Delivered and supported customer-facing and internal portals for commercial insurance and banking/financial services, spanning policy workflows, premium calculations, and multi-client APIs.",
       problem:
-        "Educational delivery required unified enrollment, course content management, virtual class scheduling, performance tracking, and third-party LMS integrations.",
+        "Financial and insurance teams needed reliable web portals and shared APIs capable of handling complex policy rules, semi-structured customer metadata, and high-integrity relational data.",
       role:
-        "Backend and web developer delivering ASP.NET MVC modules, RESTful Web APIs, responsive front-end views, and optimized SQL Server reporting queries.",
+        "Full-stack developer building React and Angular UI screens, ASP.NET MVC / Web API endpoints, MongoDB and SQL Server data layers, and production bug fixes.",
       architecture: [
-        "HTML5 / CSS3 / Bootstrap UI",
+        "Angular & React Clients",
         "ASP.NET MVC & Web API",
-        "Entity Framework & ADO.NET",
-        "SQL Server Reporting"
+        "Entity Framework & Stored Procs",
+        "SQL Server & MongoDB"
       ],
       solution:
-        "Developed role-based student/course modules, virtual class scheduling, content uploads, and mobile/LMS-ready Web APIs backed by tuned SQL Server queries.",
+        "Built responsive Angular and React interfaces (from Figma designs) backed by ASP.NET Web API services, tuned SQL Server stored procedures for policy and financial reporting, and used MongoDB where customer metadata varied.",
       decisions: [
-        "Paired Entity Framework for standard CRUD modules with ADO.NET where fine-grained query control benefited reporting performance."
+        "Used relational SQL Server stored procedures for transactional financial/policy calculations and MongoDB for evolving semi-structured customer attributes.",
+        "Kept API contracts backward-compatible across web, mobile, and external partner integrations."
       ],
       challenges: [
-        "Tuning multi-table SQL Server reporting queries used to track student progress across courses and virtual sessions."
+        "Optimizing slow multi-table SQL Server stored procedures without introducing regressions in live policy modules.",
+        "Diagnosing intermittent production issues across web APIs, scheduled jobs, and database layers."
       ],
-      stack: ["C#", "ASP.NET MVC", "ASP.NET Web API", "Entity Framework", "ADO.NET", "SQL Server", "HTML5 / CSS3"]
+      outcomes: [
+        "Stable production support across financial and commercial insurance workflows.",
+        "Improved query responsiveness and cleaner frontend-to-API integration."
+      ],
+      stack: ["C#", "ASP.NET MVC", "ASP.NET Web API", "Angular", "React", "Entity Framework", "SQL Server", "MongoDB", "Azure Services"]
+    },
+    {
+      id: "distributed-background-processing",
+      category: "backend",
+      featured: true,
+      index: "06",
+      title: "Distributed Background Processing",
+      subtitle: "Asynchronous job execution and messaging with Hangfire, RabbitMQ, and Azure WebJobs",
+      status: "Enterprise Work · Anonymized",
+      githubUrl: "",
+      overview:
+        "Moved long-running and scheduled enterprise tasks — such as policy renewal reminders, report generation, and email notifications — out of synchronous HTTP request paths into reliable background workers.",
+      problem:
+        "Running heavy report generation, batch renewal checks, and external notifications inside synchronous Web API calls caused request timeouts and degraded responsiveness for interactive users.",
+      role:
+        "Backend engineer designing and maintaining recurring background jobs, message-driven handlers, and failure diagnostics across production environments.",
+      architecture: [
+        "ASP.NET Web API",
+        "RabbitMQ / Azure Service Bus",
+        "Hangfire & Azure WebJobs",
+        "SQL Server · Structured Logs"
+      ],
+      solution:
+        "Implemented recurring and queued jobs using Hangfire and Azure WebJobs paired with RabbitMQ messaging, keeping interactive API endpoints fast while handling retries and scheduled runs asynchronously.",
+      decisions: [
+        "Decoupled heavy reporting and notification workflows from user-facing HTTP requests using Hangfire queues and RabbitMQ.",
+        "Added structured logging around job execution so failed or delayed runs could be traced and replayed safely."
+      ],
+      challenges: [
+        "Tracking down intermittent failures spanning message triggers, background job retries, and database locks.",
+        "Ensuring scheduled renewal reminders and reports ran reliably without duplicate sends."
+      ],
+      outcomes: [
+        "Responsive interactive APIs even during peak reporting and renewal windows.",
+        "Clearer operational visibility into queued and recurring background tasks."
+      ],
+      stack: ["C#", ".NET Core", "Hangfire", "RabbitMQ", "Azure WebJobs", "Azure Service Bus", "SQL Server", "Structured Logging"]
     },
     {
       id: "otbs",
       category: "fullstack",
-      featured: true,
-      index: "06",
+      featured: false,
+      index: "07",
       title: "Online Taxi Booking System (OTBS)",
       subtitle: "Role-based 3-tier booking, roster, and dispatch web application",
       status: "Public Repository · Verified",
       githubUrl: "https://github.com/imkpraveen/Online-Taxi-Booking-System",
+      overview:
+        "A 3-tier web application with separate portals for Customers, Employees, and Admins to manage ride bookings, weekly driver rosters, vehicle availability, and feedback.",
       problem:
-        "Daily transport coordination requires separate workflows for customers booking rides, employees managing availability and trip logs, and administrators handling weekly rosters and operational reporting.",
+        "Transport coordination requires distinct workflows for customers booking rides, employees managing availability and trip logs, and administrators handling weekly rosters and reporting.",
       role:
-        "Designed and built across all three logical tiers — Angular SPA frontend, ASP.NET Web API service layer, and SQL Server relational schema.",
+        "Designed and built across all three tiers — Angular SPA frontend, ASP.NET Web API service layer, and SQL Server relational schema.",
       architecture: [
-        "Angular 2+ SPA (TypeScript / SCSS)",
-        "ASP.NET Web API (11 REST Controllers)",
+        "Angular 2+ SPA",
+        "ASP.NET Web API (11 Controllers)",
         "Entity Framework & LINQ",
-        "SQL Server (RDBMS)"
+        "SQL Server"
       ],
       solution:
-        "Built a decoupled multi-role platform with dedicated Admin, Employee, and Customer portals exposing REST endpoints for bookings, registration, weekly rosters, availability, locations, taxis, auth, and feedback.",
+        "Built a decoupled multi-role platform with dedicated Admin, Employee, and Customer views backed by 11 domain-focused REST controllers and SQL Server persistence.",
       decisions: [
-        "Separated presentation, API business logic, and SQL Server persistence into distinct logical tiers for independent maintainability.",
-        "Structured 11 Web API controllers by domain resource for clear contract boundaries."
+        "Separated presentation, API business logic, and SQL Server persistence into distinct logical tiers.",
+        "Organized 11 Web API controllers by domain resource for clean contract boundaries."
       ],
       challenges: [
-        "Coordinating role-specific state across Admin roster scheduling, Employee availability tracking, and Customer booking status without tightly coupling views."
+        "Coordinating role-specific state across Admin rosters, Employee availability, and Customer bookings without coupling views."
+      ],
+      outcomes: [
+        "Complete end-to-end 3-tier reference application published on GitHub."
       ],
       stack: ["C# 7.0", "ASP.NET Web API", "Entity Framework", "LINQ / ADO.NET", "Angular 2+", "TypeScript", "SCSS", "SQL Server"]
     },
@@ -447,15 +681,17 @@ window.PORTFOLIO_DATA = {
       id: "fms",
       category: "backend",
       featured: false,
-      index: "07",
+      index: "08",
       title: "Film Management System (FMS)",
       subtitle: "Multi-client layered .NET architecture with Console, WPF, and MVC 5 clients",
       status: "Public Repository · Capgemini Training",
       githubUrl: "https://github.com/imkpraveen/Film-Management-System",
+      overview:
+        "A layered C# and SQL Server application demonstrating how one shared business logic and data access core can power Console, desktop (WPF), and web (ASP.NET MVC 5) interfaces.",
       problem:
-        "Managing film catalog and actor metadata across CLI, desktop, and web interfaces leads to duplicated validation and tight database coupling unless business rules are isolated.",
+        "Managing catalog data across CLI, desktop, and web interfaces leads to duplicated validation and tight database coupling unless business rules live in shared layers.",
       role:
-        "Built the layered C# libraries and three presentation heads (Console, WPF, ASP.NET MVC 5) backed by SQL Server during Capgemini engineering training.",
+        "Built the layered C# class libraries and all three presentation heads (Console, WPF, ASP.NET MVC 5) backed by SQL Server.",
       architecture: [
         "Console / WPF / ASP.NET MVC 5",
         "Business Logic Layer (FMSBL)",
@@ -463,13 +699,16 @@ window.PORTFOLIO_DATA = {
         "DAL (FMSDAL) → SQL Server"
       ],
       solution:
-        "Implemented full CRUD lifecycle operations with unique-title validation, multi-parameter search (title, release year, rating), and confirmation-gated deletion reusing one shared set of class libraries.",
+        "Implemented full CRUD operations with unique-title validation, multi-parameter search (title, release year, rating), and confirmation-gated deletion reusing one shared set of class libraries.",
       decisions: [
         "Isolated Entity, Exception, Business Logic, and Data Access layers across separate class libraries.",
-        "Delivered three UI heads against one shared business layer to keep rules consistent."
+        "Delivered three UI heads against one shared business layer to keep validation consistent."
       ],
       challenges: [
         "Supporting flexible multi-parameter search while keeping query logic and error handling centralized."
+      ],
+      outcomes: [
+        "Clean multi-head layered .NET reference project published on GitHub."
       ],
       stack: ["C# 5.0", "ASP.NET MVC 5", "WPF", "Console App", "Layered Architecture", "SQL Server 2012"]
     }
@@ -482,7 +721,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       title: "3rd Rank & Certificate of Appreciation — Capgemini L&D",
-      detail: "Recognized by Capgemini Learning & Development for outstanding performance in the .NET Full Stack Training Program."
+      detail: "Recognized by Capgemini Learning & Development for performance in the .NET Full Stack Training Program."
     }
   ],
 
@@ -490,32 +729,32 @@ window.PORTFOLIO_DATA = {
     {
       idx: "01",
       title: "Payment Systems & Reliability",
-      text: "Designing idempotent financial workflows, provider routing, safe retries, circuit breakers, and clear failure recovery."
+      text: "Building idempotent financial workflows, provider routing, safe retries, circuit breakers, and clear failure recovery."
     },
     {
       idx: "02",
       title: "Distributed Systems",
-      text: "Building loosely coupled services with async messaging, clear service boundaries, and predictable behavior under partial failure."
+      text: "Designing loosely coupled services with async messaging, clear boundaries, and predictable behavior under partial failure."
     },
     {
       idx: "03",
       title: "Cloud-Native Architecture",
-      text: "Containerized .NET workloads across Azure and AWS, secrets management, infrastructure as code, and automated CI/CD."
+      text: "Running containerized .NET workloads across Azure and AWS with managed secrets, infrastructure as code, and CI/CD."
     },
     {
       idx: "04",
       title: "Observability & Performance",
-      text: "End-to-end distributed tracing with OpenTelemetry, structured logging, health checks, and SQL query optimization."
+      text: "End-to-end distributed tracing with OpenTelemetry, structured logging, health checks, and SQL query tuning."
     },
     {
       idx: "05",
       title: "API Security",
-      text: "OAuth 2.0, OpenID Connect, JWT validation, least-privilege IAM/Key Vault practices, and resilient REST contracts."
+      text: "OAuth 2.0, OpenID Connect, JWT validation, least-privilege IAM and Key Vault practices, and clean REST contracts."
     },
     {
       idx: "06",
-      title: "AI-Assisted Engineering",
-      text: "Applying spec-driven development and modern AI coding agents thoughtfully to accelerate delivery without compromising quality."
+      title: "Practical AI Workflows",
+      text: "Using spec-driven development and modern AI coding tools thoughtfully to speed up routine work without sacrificing code quality."
     }
   ],
 
