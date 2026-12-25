@@ -299,17 +299,7 @@
 
   function renderProjectCard(project, options) {
     const compact = options && options.compact;
-    const archFlow = project.architecture
-      .map((node, i) => {
-        const arrow =
-          i < project.architecture.length - 1
-            ? `<span class="arch-flow__arrow" aria-hidden="true">${ms("arrow_forward", "ms-sm")}</span>`
-            : "";
-        return `<span class="arch-flow__node">${escapeHtml(node)}</span>${arrow}`;
-      })
-      .join("");
-
-    const stackItems = project.stack
+    const stackItems = (project.stack || [])
       .map((s) => `<span class="stack-item">${escapeHtml(s)}</span>`)
       .join("");
 
@@ -318,78 +308,25 @@
            ${ICONS.github}
            <span>Source Code</span>
          </a>`
-      : `<span class="btn btn--ghost btn--sm" style="cursor: default;">${ms("lock", "ms-sm")}<span>NDA-Safe Summary</span></span>`;
+      : `<span class="btn btn--ghost btn--sm" style="cursor: default;">${ms("lock", "ms-sm")}<span>Anonymised</span></span>`;
 
-    const overviewHtml = !compact && project.overview
+    const statusClass =
+      project.status === "Ongoing"
+        ? "case-study__status case-study__status--ongoing"
+        : "case-study__status";
+
+    const overviewHtml = project.overview
       ? `<p class="case-block__overview">${escapeHtml(project.overview)}</p>`
       : "";
 
-    const outcomesHtml = project.outcomes && project.outcomes.length
+    const challengesHtml = project.challenges && !compact
       ? `
-        <div>
-          <p class="case-block__label">${compact ? "Technical Outcomes" : "06 · Technical Outcomes"}</p>
-          <ul class="case-block__list">
-            ${project.outcomes.map((o) => `<li>${escapeHtml(o)}</li>`).join("")}
-          </ul>
+        <div style="grid-column: 1 / -1;">
+          <p class="case-block__label">Challenges &amp; Learnings</p>
+          <p class="case-block__text">${escapeHtml(project.challenges)}</p>
         </div>
       `
       : "";
-
-    const detailsHtml = compact
-      ? `
-        <div class="case-study__grid">
-          <div>
-            <p class="case-block__label">Business Problem</p>
-            <p class="case-block__text">${escapeHtml(project.problem)}</p>
-          </div>
-          <div>
-            <p class="case-block__label">Technical Solution</p>
-            <p class="case-block__text">${escapeHtml(project.solution)}</p>
-          </div>
-          <div>
-            <p class="case-block__label">Key Engineering Decisions</p>
-            <ul class="case-block__list">
-              ${project.decisions.slice(0, 2).map((d) => `<li>${escapeHtml(d)}</li>`).join("")}
-            </ul>
-          </div>
-          <div>
-            <p class="case-block__label">Challenges Solved</p>
-            <ul class="case-block__list">
-              ${project.challenges.slice(0, 2).map((c) => `<li>${escapeHtml(c)}</li>`).join("")}
-            </ul>
-          </div>
-        </div>
-      `
-      : `
-        ${overviewHtml}
-        <div class="case-study__grid">
-          <div>
-            <p class="case-block__label">01 · Business Problem</p>
-            <p class="case-block__text">${escapeHtml(project.problem)}</p>
-          </div>
-          <div>
-            <p class="case-block__label">02 · My Contributions</p>
-            <p class="case-block__text">${escapeHtml(project.role)}</p>
-          </div>
-          <div>
-            <p class="case-block__label">03 · Technical Solution</p>
-            <p class="case-block__text">${escapeHtml(project.solution)}</p>
-          </div>
-          <div>
-            <p class="case-block__label">04 · Key Engineering Decisions</p>
-            <ul class="case-block__list">
-              ${project.decisions.map((d) => `<li>${escapeHtml(d)}</li>`).join("")}
-            </ul>
-          </div>
-          <div>
-            <p class="case-block__label">05 · Engineering Challenges</p>
-            <ul class="case-block__list">
-              ${project.challenges.map((c) => `<li>${escapeHtml(c)}</li>`).join("")}
-            </ul>
-          </div>
-          ${outcomesHtml}
-        </div>
-      `;
 
     return `
       <article class="case-study reveal" id="project-${escapeHtml(project.id)}" data-category="${escapeHtml(project.category)}">
@@ -397,7 +334,7 @@
           <div>
             <div class="case-study__kicker">
               <span>${escapeHtml(project.index)}</span>
-              <span class="case-study__status">${escapeHtml(project.status)}</span>
+              <span class="${statusClass}">${escapeHtml(project.status)}</span>
             </div>
             <h3 class="case-study__title">${escapeHtml(project.title)}</h3>
             <p class="case-study__subtitle">${escapeHtml(project.subtitle)}</p>
@@ -406,12 +343,24 @@
             ${repoBtn}
           </div>
         </div>
-        ${detailsHtml}
-        <div class="arch-flow" aria-label="Architecture flow">
-          ${archFlow}
+        ${overviewHtml}
+        <div class="case-study__grid">
+          <div>
+            <p class="case-block__label">What the Application Does</p>
+            <p class="case-block__text">${escapeHtml(project.whatItDoes || "")}</p>
+          </div>
+          <div>
+            <p class="case-block__label">My Involvement</p>
+            <p class="case-block__text">${escapeHtml(project.involvement || "")}</p>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <p class="case-block__label">Technical Implementation</p>
+            <p class="case-block__text">${escapeHtml(project.implementation || "")}</p>
+          </div>
+          ${challengesHtml}
         </div>
         <div class="case-study__stack">
-          <span class="stack-label">Stack</span>
+          <span class="stack-label">Technologies</span>
           ${stackItems}
         </div>
       </article>
