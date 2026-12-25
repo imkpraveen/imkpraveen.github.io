@@ -603,6 +603,23 @@
     `;
   }
 
+  function initScrollSpy() {
+    if (getCurrentPage() !== "home") return;
+    const contactEl = document.getElementById("contact");
+    const homeLink = document.querySelector('.nav__link[href="index.html"]');
+    const contactLink = document.querySelector('.nav__link[href="index.html#contact"]');
+    if (!contactEl || !homeLink || !contactLink) return;
+
+    const update = () => {
+      const rect = contactEl.getBoundingClientRect();
+      const inContact = rect.top <= window.innerHeight * 0.55;
+      homeLink.setAttribute("aria-current", inContact ? "false" : "page");
+      contactLink.setAttribute("aria-current", inContact ? "page" : "false");
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+  }
+
   window.PORTFOLIO_UI = {
     ICONS,
     ms,
@@ -620,5 +637,6 @@
     injectFooter();
     bindCopyButtons();
     initReveal();
+    initScrollSpy();
   });
 })();

@@ -48,63 +48,40 @@ window.PORTFOLIO_DATA = {
     {
       title: "Backend Engineering",
       icon: "terminal",
+      summary: "Primary day-to-day focus building REST APIs, payment workflows, and enterprise services in C# and .NET.",
       verified: [
         "C#",
         ".NET 8",
         "ASP.NET Core Minimal APIs",
-        "Clean Architecture",
-        "Entity Framework Core 8",
         "ASP.NET Web API",
         "ASP.NET MVC",
+        "Entity Framework Core 8",
         "Dapper",
         "LINQ & ADO.NET",
-        "REST API Design",
-        "Microservices",
-        "SOLID & Design Patterns",
         "WCF / WPF (MVVM)",
         "Swagger / OpenAPI"
       ],
       exploring: []
     },
     {
-      title: "Payment Engineering",
-      icon: "payments",
+      title: "Frontend Engineering",
+      icon: "web",
+      summary: "Building responsive internal tools, customer portals, and SPAs connected to .NET backends.",
       verified: [
-        "Payment Lifecycle (Intent → Refund)",
-        "Authorization & Capture",
-        "Void & Refund Flows",
-        "Request Idempotency",
-        "Provider Routing",
-        "3DS & Timeout Handling",
-        "Circuit Breaker Resilience",
-        "Provider Abstractions"
+        "Angular (2+ / 8+)",
+        "React",
+        "TypeScript",
+        "JavaScript",
+        "HTML5 & CSS3 / SCSS",
+        "Responsive Web Design",
+        "Bootstrap"
       ],
       exploring: []
     },
     {
-      title: "Cloud & Infrastructure",
-      icon: "cloud_done",
-      verified: [
-        "Microsoft Azure (App Services, Functions, Key Vault, Service Bus, Storage)",
-        "AWS (ECS, Fargate, DynamoDB, S3, IAM)",
-        "Docker",
-        "Kubernetes",
-        "GitHub Actions",
-        "Azure DevOps CI/CD",
-        "Jenkins",
-        "Terraform",
-        "SonarQube"
-      ],
-      exploring: [
-        "Amazon EKS",
-        "Amazon RDS",
-        "AWS Secrets Manager",
-        "Argo CD"
-      ]
-    },
-    {
-      title: "Data & Messaging",
+      title: "Databases and Persistence",
       icon: "database",
+      summary: "Designing transactional schemas, tuning SQL queries, and handling async queues.",
       verified: [
         "PostgreSQL",
         "SQL Server (T-SQL)",
@@ -122,37 +99,61 @@ window.PORTFOLIO_DATA = {
       ]
     },
     {
-      title: "Observability & Security",
-      icon: "shield_lock",
+      title: "Cloud and Infrastructure",
+      icon: "cloud_done",
+      summary: "Running containerized and PaaS .NET workloads with automated build and release pipelines.",
       verified: [
-        "OpenTelemetry",
-        "AWS CloudWatch",
-        "AWS X-Ray",
-        "OAuth 2.0",
-        "OpenID Connect (OIDC)",
-        "JWT Authentication",
-        "ASP.NET Identity & Azure AD",
-        "Health Checks & Metrics",
-        "Azure App Insights",
-        "New Relic & CyberArk"
+        "Microsoft Azure (App Services, Functions, Key Vault, Service Bus, Storage)",
+        "AWS (ECS, Fargate, DynamoDB, S3, IAM)",
+        "Docker",
+        "Kubernetes",
+        "GitHub Actions",
+        "Azure DevOps CI/CD",
+        "Jenkins",
+        "Terraform"
       ],
-      exploring: []
+      exploring: [
+        "Amazon EKS",
+        "Amazon RDS",
+        "AWS Secrets Manager",
+        "Argo CD"
+      ]
     },
     {
-      title: "Frontend & Delivery",
-      icon: "web",
+      title: "Architecture and Engineering Practices",
+      icon: "account_tree",
+      summary: "Structuring maintainable services, payment lifecycles, and reliable testing workflows.",
       verified: [
-        "Angular (2+ / 8+)",
-        "React",
-        "TypeScript & JavaScript",
-        "HTML5 / CSS3 / SCSS",
+        "Clean Architecture",
+        "Distributed Systems",
+        "Payment Lifecycle (Auth, Capture, Void, Refund)",
+        "Idempotency & Provider Routing",
+        "Circuit Breaker Resilience",
+        "SOLID & Design Patterns",
         "xUnit / NUnit / MSTest",
-        "Agile / Scrum (SFC)",
-        "AI-Assisted Workflows (Copilot, Claude Code, Cursor, Gemini)"
+        "Agile / Scrum (SFC)"
       ],
       exploring: [
         "Large-Scale System Design"
       ]
+    },
+    {
+      title: "Observability and Monitoring",
+      icon: "monitoring",
+      summary: "Securing endpoints and keeping distributed traces, metrics, and logs clear in production.",
+      verified: [
+        "OpenTelemetry",
+        "AWS CloudWatch",
+        "AWS X-Ray",
+        "Azure App Insights",
+        "Health Checks & Structured Logs",
+        "OAuth 2.0 & OIDC",
+        "JWT Authentication",
+        "ASP.NET Identity & Azure AD",
+        "New Relic & CyberArk",
+        "SonarQube"
+      ],
+      exploring: []
     }
   ],
 

@@ -46,6 +46,36 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/css/main.css" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Praveenkumar Karuppan",
+      "alternateName": "Praveenkumar",
+      "url": "https://imkpraveen.github.io/",
+      "image": "https://imkpraveen.github.io/assets/images/praveenkumar-headshot.jpg",
+      "jobTitle": "Senior .NET Full-Stack Software Engineer",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "PwC Acceleration Center"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "University of Mumbai"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Mumbai",
+        "addressRegion": "Maharashtra",
+        "addressCountry": "IN"
+      },
+      "sameAs": [
+        "https://github.com/imkpraveen",
+        "https://www.linkedin.com/in/thepraveenk",
+        "https://topmate.io/praveenkumark"
+      ]
+    }
+  </script>
 </head>
 <body data-page="home">
   <div id="site-header"></div>
@@ -73,14 +103,14 @@
           </div>
           <div class="hero__actions">
             <a class="btn btn--primary" href="#projects">
-              <span>Explore My Work</span>
+              <span>Explore my work</span>
               <span class="material-symbols-outlined ms-md" aria-hidden="true">arrow_forward</span>
             </a>
-            <a class="btn btn--tonal" href="assets/docs/Praveenkumar_Karuppan_Resume.pdf" download="Praveenkumar_Karuppan_Resume.pdf">
-              <span class="material-symbols-outlined ms-md" aria-hidden="true">download</span>
-              <span>Download Resume</span>
+            <a class="btn btn--tonal" href="https://github.com/imkpraveen" target="_blank" rel="noopener noreferrer">
+              <span class="material-symbols-outlined ms-md" aria-hidden="true">code</span>
+              <span>View GitHub</span>
             </a>
-            <a class="btn btn--ghost" href="#contact">Let's Connect</a>
+            <a class="btn btn--ghost" href="#contact">Contact me</a>
           </div>
           <dl class="hero__meta">
             <div class="hero__meta-item">
@@ -102,7 +132,12 @@
         <aside class="arch-card reveal" aria-label="Interactive payment and enterprise backend architecture layers">
           <div class="arch-card__head">
             <span class="arch-card__title">
-              <span class="material-symbols-outlined ms-md" aria-hidden="true">hub</span>
+              <span class="g-dots" aria-hidden="true">
+                <span class="g-dot g-dot--blue"></span>
+                <span class="g-dot g-dot--red"></span>
+                <span class="g-dot g-dot--yellow"></span>
+                <span class="g-dot g-dot--green"></span>
+              </span>
               <span>System Overview</span>
             </span>
             <span class="arch-card__tag">.NET 8 · Clean Arch</span>
@@ -474,6 +509,7 @@
                   <h3 class="skill-group__title">${ui.escapeHtml(cat.title)}</h3>
                   <span class="skill-group__count">${cat.verified.length} verified${hasExploring ? ` · ${cat.exploring.length} exploring` : ""}</span>
                 </div>
+                ${cat.summary ? `<p class="skill-group__summary">${ui.escapeHtml(cat.summary)}</p>` : ""}
                 ${bodyHtml}
               </article>
             `;

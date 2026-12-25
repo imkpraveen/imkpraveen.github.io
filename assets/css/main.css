@@ -7,90 +7,100 @@
 /* --- M3 Color Roles: Light Theme (Default) --- */
 :root,
 [data-theme="light"] {
-  --md-sys-color-primary: #0b57d0;
-  --md-sys-color-primary-hover: #0842a0;
+  --google-blue: #4285f4;
+  --google-red: #ea4335;
+  --google-yellow: #fbbc04;
+  --google-green: #34a853;
+
+  --md-sys-color-primary: #1a73e8;
+  --md-sys-color-primary-hover: #1557b0;
   --md-sys-color-on-primary: #ffffff;
-  --md-sys-color-primary-container: #d3e3fd;
-  --md-sys-color-on-primary-container: #041e49;
+  --md-sys-color-primary-container: #e8f0fe;
+  --md-sys-color-on-primary-container: #174ea6;
 
-  --md-sys-color-secondary: #4a5c76;
-  --md-sys-color-secondary-container: #dce6f5;
-  --md-sys-color-on-secondary-container: #132238;
+  --md-sys-color-secondary: #5f6368;
+  --md-sys-color-secondary-container: #e8eaed;
+  --md-sys-color-on-secondary-container: #202124;
 
-  --md-sys-color-tertiary: #006b66;
+  --md-sys-color-tertiary: #137333;
   --md-sys-color-on-tertiary: #ffffff;
-  --md-sys-color-tertiary-container: #c2ebe7;
-  --md-sys-color-on-tertiary-container: #00201e;
+  --md-sys-color-tertiary-container: #e6f4ea;
+  --md-sys-color-on-tertiary-container: #0d652d;
 
   --md-sys-color-background: #f8f9fa;
   --md-sys-color-surface: #ffffff;
   --md-sys-color-surface-container-lowest: #ffffff;
-  --md-sys-color-surface-container-low: #f1f4f9;
-  --md-sys-color-surface-container: #eaeff7;
-  --md-sys-color-surface-container-high: #e3e9f3;
-  --md-sys-color-surface-container-highest: #dae2ef;
-  --md-sys-color-surface-glass: rgba(248, 249, 250, 0.88);
+  --md-sys-color-surface-container-low: #f1f3f4;
+  --md-sys-color-surface-container: #e8eaed;
+  --md-sys-color-surface-container-high: #dadce0;
+  --md-sys-color-surface-container-highest: #d2d5da;
+  --md-sys-color-surface-glass: rgba(248, 249, 250, 0.92);
 
-  --md-sys-color-on-surface: #1b1e24;
-  --md-sys-color-on-surface-variant: #444b57;
-  --md-sys-color-muted: #5b6370;
+  --md-sys-color-on-surface: #202124;
+  --md-sys-color-on-surface-variant: #444746;
+  --md-sys-color-muted: #5f6368;
 
-  --md-sys-color-outline: #747d8c;
-  --md-sys-color-outline-variant: #d9e0eb;
+  --md-sys-color-outline: #747775;
+  --md-sys-color-outline-variant: #dadce0;
 
-  --md-sys-state-hover: rgba(11, 87, 208, 0.08);
-  --md-sys-state-surface-hover: rgba(27, 30, 36, 0.05);
+  --md-sys-state-hover: rgba(66, 133, 244, 0.08);
+  --md-sys-state-surface-hover: rgba(32, 33, 36, 0.05);
 
   --logo-plate: #ffffff;
 
-  --md-sys-elevation-1: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-  --md-sys-elevation-2: 0 4px 12px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.04);
-  --md-sys-elevation-3: 0 12px 32px -8px rgba(11, 87, 208, 0.12), 0 4px 12px rgba(15, 23, 42, 0.05);
+  --md-sys-elevation-1: 0 1px 2px rgba(60, 64, 67, 0.08), 0 1px 3px 1px rgba(60, 64, 67, 0.04);
+  --md-sys-elevation-2: 0 2px 6px rgba(60, 64, 67, 0.1), 0 1px 2px rgba(60, 64, 67, 0.06);
+  --md-sys-elevation-3: 0 8px 24px rgba(60, 64, 67, 0.12), 0 2px 6px rgba(60, 64, 67, 0.06);
 
   color-scheme: light;
 }
 
 /* --- M3 Color Roles: Dark Theme --- */
 [data-theme="dark"] {
-  --md-sys-color-primary: #a8c7fa;
-  --md-sys-color-primary-hover: #c2d8fc;
+  --google-blue: #8ab4f8;
+  --google-red: #f28b82;
+  --google-yellow: #fdd663;
+  --google-green: #81c995;
+
+  --md-sys-color-primary: #8ab4f8;
+  --md-sys-color-primary-hover: #aecbfa;
   --md-sys-color-on-primary: #062e6f;
-  --md-sys-color-primary-container: #1b3a6f;
-  --md-sys-color-on-primary-container: #d3e3fd;
+  --md-sys-color-primary-container: #1f3760;
+  --md-sys-color-on-primary-container: #d2e3fc;
 
-  --md-sys-color-secondary: #bcc7dc;
-  --md-sys-color-secondary-container: #283244;
-  --md-sys-color-on-secondary-container: #dce6f5;
+  --md-sys-color-secondary: #bdc1c6;
+  --md-sys-color-secondary-container: #2d2f34;
+  --md-sys-color-on-secondary-container: #e8eaed;
 
-  --md-sys-color-tertiary: #7cd5ce;
-  --md-sys-color-on-tertiary: #003734;
-  --md-sys-color-tertiary-container: #0f4c48;
-  --md-sys-color-on-tertiary-container: #c2ebe7;
+  --md-sys-color-tertiary: #81c995;
+  --md-sys-color-on-tertiary: #0a3818;
+  --md-sys-color-tertiary-container: #154325;
+  --md-sys-color-on-tertiary-container: #ceead6;
 
-  --md-sys-color-background: #101318;
-  --md-sys-color-surface: #151921;
-  --md-sys-color-surface-container-lowest: #151921;
-  --md-sys-color-surface-container-low: #191e27;
-  --md-sys-color-surface-container: #1f2530;
-  --md-sys-color-surface-container-high: #262d3a;
-  --md-sys-color-surface-container-highest: #2e3645;
-  --md-sys-color-surface-glass: rgba(16, 19, 24, 0.86);
+  --md-sys-color-background: #111317;
+  --md-sys-color-surface: #181a20;
+  --md-sys-color-surface-container-lowest: #181a20;
+  --md-sys-color-surface-container-low: #1e2027;
+  --md-sys-color-surface-container: #252830;
+  --md-sys-color-surface-container-high: #2d313a;
+  --md-sys-color-surface-container-highest: #363a45;
+  --md-sys-color-surface-glass: rgba(17, 19, 23, 0.9);
 
-  --md-sys-color-on-surface: #e3e7ef;
-  --md-sys-color-on-surface-variant: #b8c0ce;
-  --md-sys-color-muted: #8f98a8;
+  --md-sys-color-on-surface: #e8eaed;
+  --md-sys-color-on-surface-variant: #bdc1c6;
+  --md-sys-color-muted: #9aa0a6;
 
-  --md-sys-color-outline: #707988;
-  --md-sys-color-outline-variant: #2f3745;
+  --md-sys-color-outline: #747775;
+  --md-sys-color-outline-variant: #323640;
 
-  --md-sys-state-hover: rgba(168, 199, 250, 0.1);
-  --md-sys-state-surface-hover: rgba(227, 231, 239, 0.06);
+  --md-sys-state-hover: rgba(138, 180, 248, 0.1);
+  --md-sys-state-surface-hover: rgba(232, 234, 237, 0.06);
 
   --logo-plate: #f8fafc;
 
-  --md-sys-elevation-1: 0 1px 3px rgba(0, 0, 0, 0.3);
-  --md-sys-elevation-2: 0 6px 18px rgba(0, 0, 0, 0.35);
-  --md-sys-elevation-3: 0 16px 40px -12px rgba(0, 0, 0, 0.52);
+  --md-sys-elevation-1: 0 1px 3px rgba(0, 0, 0, 0.28);
+  --md-sys-elevation-2: 0 4px 14px rgba(0, 0, 0, 0.36);
+  --md-sys-elevation-3: 0 12px 32px rgba(0, 0, 0, 0.48);
 
   color-scheme: dark;
 }
@@ -114,12 +124,12 @@
   --space-16: 64px;
   --space-20: 80px;
 
-  --md-sys-shape-xs: 8px;
-  --md-sys-shape-sm: 12px;
-  --md-sys-shape-md: 16px;
-  --md-sys-shape-lg: 20px;
-  --md-sys-shape-xl: 24px;
-  --md-sys-shape-2xl: 28px;
+  --md-sys-shape-xs: 6px;
+  --md-sys-shape-sm: 10px;
+  --md-sys-shape-md: 12px;
+  --md-sys-shape-lg: 16px;
+  --md-sys-shape-xl: 20px;
+  --md-sys-shape-2xl: 22px;
   --md-sys-shape-full: 9999px;
 
   --md-sys-motion-standard: cubic-bezier(0.2, 0, 0, 1);
@@ -152,19 +162,9 @@ body {
   line-height: 1.65;
   color: var(--md-sys-color-on-surface);
   background-color: var(--md-sys-color-background);
-  background-image:
-    radial-gradient(ellipse 65% 38% at 15% -4%, color-mix(in srgb, var(--md-sys-color-primary-container) 55%, transparent), transparent 72%),
-    radial-gradient(ellipse 52% 32% at 90% 2%, color-mix(in srgb, var(--md-sys-color-tertiary-container) 42%, transparent), transparent 70%);
-  background-repeat: no-repeat;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color 0.25s var(--md-sys-motion-standard), color 0.25s var(--md-sys-motion-standard);
-}
-
-[data-theme="dark"] body {
-  background-image:
-    radial-gradient(ellipse 60% 35% at 16% -6%, rgba(27, 58, 111, 0.32), transparent 72%),
-    radial-gradient(ellipse 46% 28% at 88% 0%, rgba(15, 76, 72, 0.24), transparent 70%);
 }
 
 img,
@@ -1054,12 +1054,37 @@ ol {
   grid-column: 1 / -1;
 }
 
+.g-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.g-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.g-dot--blue { background: var(--google-blue); }
+.g-dot--red { background: var(--google-red); }
+.g-dot--yellow { background: var(--google-yellow); }
+.g-dot--green { background: var(--google-green); }
+
 .skill-group__head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 16px;
+  margin-bottom: 8px;
+}
+
+.skill-group__summary {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--md-sys-color-on-surface-variant);
+  margin-bottom: 14px;
 }
 
 .skill-group__title {
